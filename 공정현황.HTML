@@ -566,7 +566,7 @@ const STAGE_TO_TODAY = true;
 const V_BUFFER = 8;
 
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&','<':'<','>':'>','"':'"'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let lastSync = null;
 const fmtT = d => d ? String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + ':' + String(d.getSeconds()).padStart(2,'0') : '';
 
@@ -1173,12 +1173,14 @@ function buildIndex(values) {
   const head = values[0];
   const { custIdx, pnIdx, gi } = detectLayout(head);
   const maxTextCol = Math.max(gi + 1, pnIdx + 3, 5);
-  const idx = new Array(values.length - 1);
+  const idx = [];
 
   let prevKey = null, seen = new Set(), started = false;
   for (let i = 1; i < values.length; i++) {
     const r = values[i];
     const pnStr = String(r[pnIdx] ?? '').trim();
+    // 시트 머리글이 데이터로 섞여 들어온 블록('도면번호' 등)은 표시/집계에서 제외
+    if (/^(도면번호|품번|PARTNO)$/i.test(pnStr.replace(/\s+/g, ''))) continue;
     const nmStr = String(r[pnIdx + 1] ?? '').trim();
     let custStr = custIdx >= 0 ? String(r[custIdx] ?? '').trim() : '';
     if (!custStr && pnStr) {
@@ -1212,7 +1214,7 @@ function buildIndex(values) {
     for (let c = 0; c < lim; c++) {
       if (r[c]) s += r[c] + '\t';
     }
-    idx[i - 1] = {
+    idx.push({
       row: r,
       cust: custStr,
       pn: pnStr,
@@ -1226,7 +1228,7 @@ function buildIndex(values) {
       cat: gi >= 0 ? catOf(gubunStr) : '',
       gubun: gubunStr,
       q: s.toLowerCase()
-    };
+    });
   }
 
   let bStart = 0;
