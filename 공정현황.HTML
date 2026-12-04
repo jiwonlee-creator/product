@@ -29,10 +29,10 @@ html, body {
   font-size: 15.5px;
   -webkit-font-smoothing: antialiased;
 }
-::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar { width: 16px; height: 16px; }
 ::-webkit-scrollbar-track { background: #f1f3f4; border-left: 1px solid #dadce0; border-top: 1px solid #dadce0; }
-::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 5px; border: 2px solid #f1f3f4; }
-::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 8px; border: 3px solid #f1f3f4; min-height: 40px; min-width: 40px; }
+::-webkit-scrollbar-thumb:hover { background: #64748b; }
 
 .app { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
@@ -559,6 +559,25 @@ td.n {
 .pn-tip-empty { color: #64748b; font-size: 15px; padding: 2px 0; }
 .pn-tip-warn { color: #b91c1c; font-size: 15px; font-weight: 700; padding: 2px 0; }
 
+.calc-pop { position: fixed; right: 40px; top: 90px; z-index: 10001; display: none; width: 248px; background: #fff; border: 1px solid #94a3b8; border-top: 3px solid #2563eb; border-radius: 8px; box-shadow: 0 10px 26px rgba(15,23,42,0.28); outline: none; user-select: none; }
+.calc-hd { display: flex; justify-content: space-between; align-items: center; padding: 5px 8px; font-weight: 800; background: #f1f5f9; border-bottom: 1px solid #e2e8f0; cursor: move; border-radius: 6px 6px 0 0; }
+.calc-hd button { border: none; background: transparent; height: auto; padding: 0 2px; font-size: 17px; color: #64748b; }
+.calc-expr { min-height: 22px; padding: 6px 10px 0; text-align: right; color: #64748b; font-size: 15px; word-break: break-all; font-variant-numeric: tabular-nums; }
+.calc-res { padding: 0 10px 6px; text-align: right; font-size: 28px; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; word-break: break-all; }
+.calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 8px; }
+.calc-keys button { height: 40px; font-size: 19px; font-weight: 700; border-radius: 6px; background: #f8fafc; }
+.calc-keys button.op { background: #e0e7ff; color: #3730a3; }
+.calc-keys button.eq { background: #2563eb; color: #fff; border-color: #2563eb; }
+.calc-keys button:active { filter: brightness(0.9); }
+.msel { box-shadow: inset 0 0 0 2px #2563eb; filter: brightness(0.88); }
+.sel-sum {
+  position: fixed; right: 22px; bottom: 22px; z-index: 9998; display: none;
+  background: #1e293b; color: #f8fafc; border-radius: 6px; padding: 7px 14px;
+  font-size: 15px; font-weight: 700; box-shadow: 0 6px 18px rgba(15,23,42,0.3);
+  pointer-events: none; font-variant-numeric: tabular-nums;
+}
+.sel-sum b { color: #fde047; font-weight: 800; margin-right: 10px; }
+.sel-sum .sep { color: #64748b; margin: 0 8px 0 0; }
 .live { font-size: 15px; font-weight: 700; color: #15803d; }
 .live.off { color: #b45309; }
 .msg { padding: 48px 20px; text-align: center; color: var(--txt-sub); font-size: 17px; }
@@ -585,6 +604,7 @@ td.n {
       <button id="resetFilter" title="필터 초기화 및 기본 화면으로 이동">필터 초기화</button>
       <span id="legendWeek" style="display:contents"></span>
       <input id="q" type="search" placeholder="검색 (고객사 · 품번 · 품명…)" style="width:230px">
+      <button id="calcBtn" title="간단 계산기 (사칙연산)">🧮 계산기</button>
     </div>
     <div class="meta">
       <span id="meta" style="display:contents"></span>
@@ -600,6 +620,19 @@ td.n {
 </div>
 <div class="pn-tip" id="pnTip"></div>
 <div class="erp-pop" id="erpPop"></div>
+<div class="sel-sum" id="selSum"></div>
+<div class="calc-pop" id="calcPop" tabindex="-1">
+  <div class="calc-hd" id="calcHd"><span>계산기</span><button type="button" id="calcX" title="닫기">✕</button></div>
+  <div class="calc-expr" id="calcExpr"></div>
+  <div class="calc-res" id="calcRes">0</div>
+  <div class="calc-keys" id="calcKeys">
+    <button data-k="C" class="op">C</button><button data-k="B" class="op">⌫</button><button data-k="(" class="op">(</button><button data-k=")" class="op">)</button>
+    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="/" class="op">÷</button>
+    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="*" class="op">×</button>
+    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="-" class="op">−</button>
+    <button data-k="0">0</button><button data-k=".">.</button><button data-k="=" class="eq">=</button><button data-k="+" class="op">+</button>
+  </div>
+</div>
 
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbxIThLsfzTWxWJOM6Cce3z8KdetXYGpiYy3Wm5_8-SfSD6KJMfOHVgRLyRMKBkPTdyzBw/exec';
@@ -676,6 +709,17 @@ const state = {
   vRange: { start: -1, end: -1 },
   lastFzCss: ''
 };
+
+const CUST_PREFIX = {
+  SSE: '삼성전자', SSR: '삼성(설비연)', WDX: '월덱스', HNX: 'SK하이닉스', NST: 'NSTD',
+  KKQ: '금강쿼츠', SNV: 'Beijing Crystal', SIN: '신운반도체', ZNI: 'ZNIC', OSM: 'ONSEMI',
+  TES: '테스', DLS: '대보LS', SKS: 'SK실트론', DSS: '디에스솔테크', TTJ: '태진',
+  HWI: '진흥', HZR: '강풍전자', SHH: '상하이헝꾸', TAS: '토에이산교'
+};
+function custByPn(pn) {
+  const m = /^[A-Za-z]{3}/.exec(String(pn || '').trim());
+  return m ? (CUST_PREFIX[m[0].toUpperCase()] || '') : '';
+}
 
 function normPn(s) {
   return String(s || '').replace(/\s+/g, '').replace(/[\u2010-\u2015\u2212]/g, '-');
@@ -1276,6 +1320,8 @@ function buildIndex(values) {
     if (/^(도면번호|품번|PARTNO)$/i.test(pnStr.replace(/\s+/g, ''))) continue;
     const nmStr = String(r[pnIdx + 1] ?? '').trim();
     let custStr = custIdx >= 0 ? String(r[custIdx] ?? '').trim() : '';
+    const pfxCust = custByPn(pnStr);
+    if (pfxCust) custStr = pfxCust;
     if (!custStr && pnStr) {
       const m = getPartMatch(pnStr);
       if (m && m[2]) custStr = m[2];
@@ -1829,10 +1875,12 @@ function renderVirtualBody(forceRender) {
   }
 
   tbody.innerHTML = out;
+  reapplyMulti();
   fixFreeze(freeze, false);
 }
 
 function applyFilter(resetScroll) {
+  clearMulti();
   const d = state.cache[state.sheet];
   if (!d || !d.indexed) return;
 
@@ -1966,6 +2014,9 @@ function renderTable() {
 
   updateMeta();
   applyFilter(false);
+  _w.scrollLeft = _sl;
+  _w.scrollTop = _st;
+  renderVirtualBody(true);
   if (state.tab === 'sum') renderSummary();
 }
 
@@ -2668,6 +2719,23 @@ $('wrap').addEventListener('mouseout', e => {
 
 $('wrap').addEventListener('mousedown', e => {
   if (e.button !== 0) return;
+  if (e.ctrlKey || e.metaKey) {
+    const ctd = e.target.closest('td[data-col]');
+    if (ctd && ctd.closest('#tbody')) {
+      e.preventDefault();
+      hideTip(); hideErpPop();
+      const key = ctd.closest('tr').dataset.idx + '|' + ctd.dataset.col;
+      if (multiSel.has(key)) { multiSel.delete(key); ctd.classList.remove('msel'); }
+      else {
+        const s = String(ctd.textContent || '').trim();
+        if (s && s !== '-' && /^\(?-?[\d,.]+\)?$/.test(s)) { multiSel.set(key, parseCellNum(s)); ctd.classList.add('msel'); }
+      }
+      updateSelSum();
+      return;
+    }
+  } else if (multiSel.size) {
+    clearMulti();
+  }
   const td = e.target.closest('td');
   if (!td || td.classList.contains('pn')) return;
   if (!isNumberCell(td)) return;
@@ -2737,7 +2805,133 @@ document.addEventListener('click', e => {
   }
 });
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') hideErpPop(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideErpPop(); clearMulti(); } });
+
+let selTick = false;
+const multiSel = new Map();
+function clearMulti() {
+  if (!multiSel.size) return;
+  multiSel.clear();
+  document.querySelectorAll('#tbody td.msel').forEach(td => td.classList.remove('msel'));
+  updateSelSum();
+}
+function reapplyMulti() {
+  if (!multiSel.size) return;
+  document.querySelectorAll('#tbody tr[data-idx]').forEach(tr => {
+    tr.querySelectorAll('td[data-col]').forEach(td => {
+      if (multiSel.has(tr.dataset.idx + '|' + td.dataset.col)) td.classList.add('msel');
+    });
+  });
+}
+function updateSelSum() {
+  selTick = false;
+  const el = $('selSum');
+  if (!el) return;
+  const wrap = $('wrap');
+  let sum = 0, cnt = 0;
+  const counted = new Set();
+  const sel = window.getSelection();
+  if (sel && !sel.isCollapsed && sel.rangeCount && state.tab === 'main' && wrap.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+    wrap.querySelectorAll('#tbody tr[data-idx]').forEach(tr => {
+      tr.querySelectorAll('td[data-col]').forEach(td => {
+        if (!sel.containsNode(td, true)) return;
+        const s = String(td.textContent || '').trim();
+        if (!s || s === '-' || !/^\(?-?[\d,.]+\)?$/.test(s)) return;
+        sum += parseCellNum(s); cnt++;
+        counted.add(tr.dataset.idx + '|' + td.dataset.col);
+      });
+    });
+  }
+  multiSel.forEach((v, k) => { if (!counted.has(k)) { sum += v; cnt++; } });
+  if (!cnt || state.tab !== 'main') { el.style.display = 'none'; return; }
+  const fmt = n => (Math.round(n * 100) / 100).toLocaleString();
+  el.innerHTML = '<b>합계 ' + fmt(sum) + '</b><span class="sep">|</span><b>평균 ' + fmt(sum / cnt) + '</b><span class="sep">|</span>개수 ' + cnt.toLocaleString() + '칸';
+  el.style.display = 'block';
+}
+document.addEventListener('selectionchange', () => {
+  if (selTick) return;
+  selTick = true;
+  requestAnimationFrame(updateSelSum);
+});
+
+const calcEl = $('calcPop');
+let calcExpr = '', calcDone = false;
+function calcEval(s) {
+  if (!s || !/^[0-9+\-*/.() ]+$/.test(s)) return null;
+  try {
+    const v = Function('"use strict";return (' + s + ')')();
+    if (typeof v !== 'number' || !isFinite(v)) return null;
+    return Math.round(v * 1e10) / 1e10;
+  } catch (e) { return null; }
+}
+function calcRender() {
+  const sh = calcExpr.replace(/\*/g, '×').replace(/\//g, '÷').replace(/-/g, '−');
+  $('calcExpr').textContent = sh;
+  const v = calcEval(calcExpr.replace(/[+\-*/.]+$/, ''));
+  $('calcRes').textContent = v === null ? (calcExpr ? '…' : '0') : v.toLocaleString(undefined, { maximumFractionDigits: 10 });
+}
+function calcKey(k) {
+  if (k === 'C') { calcExpr = ''; calcDone = false; }
+  else if (k === 'B') { calcExpr = calcExpr.slice(0, -1); calcDone = false; }
+  else if (k === '=') {
+    const v = calcEval(calcExpr.replace(/[+\-*/.]+$/, ''));
+    if (v !== null) { calcExpr = String(v); calcDone = true; }
+  } else {
+    const isOp = /[+\-*/]/.test(k);
+    if (calcDone && !isOp) calcExpr = '';
+    calcDone = false;
+    if (isOp) {
+      if (!calcExpr && k !== '-') return;
+      if (/[+\-*/]$/.test(calcExpr)) calcExpr = calcExpr.slice(0, -1);
+    }
+    if (k === '.') {
+      const last = calcExpr.split(/[+\-*/()]/).pop();
+      if (last.indexOf('.') !== -1) return;
+    }
+    calcExpr += k;
+  }
+  calcRender();
+}
+function calcToggle(show) {
+  const on = show === undefined ? calcEl.style.display !== 'block' : show;
+  calcEl.style.display = on ? 'block' : 'none';
+  if (on) { calcRender(); calcEl.focus(); }
+}
+$('calcBtn').addEventListener('click', () => calcToggle());
+$('calcX').addEventListener('click', () => calcToggle(false));
+calcEl.addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
+$('calcKeys').addEventListener('click', e => {
+  const b = e.target.closest('button[data-k]');
+  if (b) calcKey(b.dataset.k);
+});
+calcEl.addEventListener('keydown', e => {
+  const k = e.key;
+  if (/^[0-9.+\-*/()]$/.test(k)) calcKey(k);
+  else if (k === 'Enter' || k === '=') calcKey('=');
+  else if (k === 'Backspace') calcKey('B');
+  else if (k === 'Delete' || k === 'Escape') { if (k === 'Escape' && !calcExpr) calcToggle(false); else calcKey('C'); }
+  else return;
+  e.preventDefault();
+  e.stopPropagation();
+});
+(function () {
+  const hd = $('calcHd');
+  let dx = 0, dy = 0, drag = false;
+  hd.addEventListener('mousedown', e => {
+    if (e.target.closest('button')) return;
+    drag = true;
+    const r = calcEl.getBoundingClientRect();
+    dx = e.clientX - r.left; dy = e.clientY - r.top;
+    calcEl.style.right = 'auto';
+    e.preventDefault();
+  });
+  document.addEventListener('mousemove', e => {
+    if (!drag) return;
+    calcEl.style.left = Math.max(0, Math.min(window.innerWidth - 60, e.clientX - dx)) + 'px';
+    calcEl.style.top = Math.max(0, Math.min(window.innerHeight - 40, e.clientY - dy)) + 'px';
+  });
+  document.addEventListener('mouseup', () => { drag = false; });
+})();
 
 let scrollTicking = false;
 $('wrap').addEventListener('scroll', () => {
