@@ -271,7 +271,7 @@ header .tabs { display: flex; gap: 4px; align-items: flex-end; margin-left: 6px;
 }
 .tab:hover { background: #e2e8f0; }
 .tab.on { background: #2563eb; border-color: #2563eb; color: #fff; }
-.sum-view { display: none; flex: 1; overflow: auto; background: var(--surface); padding: 10px 14px 24px; }
+.sum-view { display: none; flex: 1; overflow: auto; background: var(--surface); padding: 10px 14px 0; }
 .app.tab-sum .toolbar-sub, .app.tab-sum .cust-bar, .app.tab-sum .dash-bar, .app.tab-sum .wrap { display: none !important; }
 .app.tab-sum .sum-view { display: block; }
 .sum-hd { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
@@ -646,8 +646,17 @@ td.n {
 </div>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbxIThLsfzTWxWJOM6Cce3z8KdetXYGpiYy3Wm5_8-SfSD6KJMfOHVgRLyRMKBkPTdyzBw/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzjyKSlxDfwBlbWnE78U2CbAG8Dhu1DE8R_hlvmq4NYKYoE7DmCuwnEUcZwqquTSTp86Q/exec';
 const DEFAULT_SHEET = '공정현황_백엔드_AI';
+function KEYQ() {
+  let k = '';
+  try { k = localStorage.getItem('KNJ_ACCESS_KEY') || ''; } catch (e) {}
+  if (!k) {
+    k = (window.prompt('접속 키를 입력하세요') || '').trim();
+    if (k) { try { localStorage.setItem('KNJ_ACCESS_KEY', k); } catch (e) {} }
+  }
+  return encodeURIComponent(k);
+}
 const FIRST_FETCH = 450;
 const PAGE_FETCH = 250;
 const PAGE_PAR = 3;
@@ -661,7 +670,8 @@ const BULK_LABEL_MAP = {
   mark_wait: '각인대기',
   mark_wip: '각인진행',
   polish_wait: '폴리싱대기',
-  polish: '폴리싱'
+  polish: '폴리싱',
+  clean_wait: '세정대기'
 };
 
 const $ = id => document.getElementById(id);
@@ -1106,7 +1116,7 @@ async function fetchMetaInfoBg(force, skipPart) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 60000);
   try {
-    const res = await fetch(API_URL + '?action=metaInfo' + (force ? '&force=1' : '') + (skipPart ? '&part=0' : ''), { signal: ctl.signal });
+    const res = await fetch(API_URL + '?k=' + KEYQ() + '&action=metaInfo' + (force ? '&force=1' : '') + (skipPart ? '&part=0' : ''), { signal: ctl.signal });
     const data = await res.json();
     if (data && data.status === 'success') {
       if (data.partInfo && data.partInfo.map) setPartInfo(data.partInfo, true);
@@ -1139,7 +1149,7 @@ async function fetchErpBg(force) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 90000);
   try {
-    const res = await fetch(API_URL + '?action=erpInfo' + (force ? '&force=1' : '') + '&_=' + Date.now(), { signal: ctl.signal });
+    const res = await fetch(API_URL + '?k=' + KEYQ() + '&action=erpInfo' + (force ? '&force=1' : '') + '&_=' + Date.now(), { signal: ctl.signal });
     const data = await res.json();
     if (data && data.status === 'success' && data.erpInfo && Array.isArray(data.erpInfo.items)) {
       setErpInfo(data.erpInfo, true);
@@ -1171,7 +1181,7 @@ async function fetchOutWipBg(force) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 90000);
   try {
-    const res = await fetch(API_URL + '?action=outWipInfo' + (force ? '&force=1' : '') + '&_=' + Date.now(), { signal: ctl.signal });
+    const res = await fetch(API_URL + '?k=' + KEYQ() + '&action=outWipInfo' + (force ? '&force=1' : '') + '&_=' + Date.now(), { signal: ctl.signal });
     const data = await res.json();
     if (data && data.status === 'success' && data.outWipInfo && (Array.isArray(data.outWipInfo.items) || Array.isArray(data.outWipInfo.planItems))) {
       state.build = data.build || '(구버전)';
@@ -1222,7 +1232,7 @@ async function fetchPageRaw(sheet, offset, limit, force, timeoutMs) {
   catch (e) { if (offset > 0) return await fetchPage1(sheet, offset, limit, force, timeoutMs); throw e; }
 }
 async function fetchPage1(sheet, offset, limit, force, timeoutMs) {
-  const url = API_URL + '?sheet=' + encodeURIComponent(sheet) + '&offset=' + offset + '&limit=' + limit + (force ? '&force=1' : '');
+  const url = API_URL + '?k=' + KEYQ() + '&sheet=' + encodeURIComponent(sheet) + '&offset=' + offset + '&limit=' + limit + (force ? '&force=1' : '');
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), timeoutMs || 35000);
   let res, txt;
@@ -1234,7 +1244,10 @@ async function fetchPage1(sheet, offset, limit, force, timeoutMs) {
   } finally { clearTimeout(timer); }
   let data;
   try { data = JSON.parse(txt); } catch (e) { throw new Error('JSON 응답 오류가 발생했습니다.'); }
-  if (data.status !== 'success') throw new Error(data.message || '오류');
+  if (data.status !== 'success') {
+    if (data.message === 'AUTH') { try { localStorage.removeItem('KNJ_ACCESS_KEY'); } catch (e) {} location.reload(); }
+    throw new Error(data.message || '오류');
+  }
   return data;
 }
 
@@ -1361,6 +1374,7 @@ function buildIndex(values) {
     else if (gubunClean === '각인진행') bulkType = 'mark_wip';
     else if (gubunClean === '폴리싱대기') bulkType = 'polish_wait';
     else if (gubunClean === '폴리싱') bulkType = 'polish';
+    else if (gubunClean === '세정대기') bulkType = 'clean_wait';
 
     const isOutPlan = gubunClean.indexOf('외주입고계획') !== -1 || gubunClean.indexOf('외주입고') !== -1;
     const isOutWip = !isOutPlan && gubunClean === '외주재공';
@@ -2200,7 +2214,7 @@ function renderSummary() {
   let html = '<div class="sum-hd"><b>납품 제품별 수량</b>' +
     '<button type="button" class="sum-btn" id="sumCheckAll">전체 체크</button>' +
     '<button type="button" class="sum-btn" id="sumUncheckAll">전체 해제</button>' +
-    '<span>체크한 월만 표시 · 납품 계획 = 납품 계획 행(국내·해외, A급·Recycle) 합계 · 출하 = "출하 수량" 행 합계 · 시트 날짜 범위 ' + esc(r.firstDate) + ' ~ ' + esc(r.lastDate) + ' · 제품 ' + r.rows.length.toLocaleString() + '개 · 납품 계획 ' + grand.toLocaleString() + '개 · 출하 ' + grandShip.toLocaleString() + '개 · 행을 클릭하면 현황표에서 해당 품번을 찾습니다</span></div>';
+    '</div>';
   html += '<table class="sum-tbl"><thead><tr><th rowspan="2">고객사</th><th rowspan="2">품번</th><th rowspan="2">품명</th>' +
     r.mkeys.map(m => {
       const checked = isMonthChecked(m);
@@ -3233,7 +3247,7 @@ async function pollVer() {
     const ctl = new AbortController();
     const to = setTimeout(() => ctl.abort(), 15000);
     try {
-      const res = await fetch(API_URL + '?action=ver&_=' + Date.now(), { signal: ctl.signal });
+      const res = await fetch(API_URL + '?k=' + KEYQ() + '&action=ver&_=' + Date.now(), { signal: ctl.signal });
       const v = await res.json();
       if (v && v.status === 'success') {
         setLive(true);
