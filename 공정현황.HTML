@@ -97,7 +97,7 @@ button.primary:hover { background: #1d4ed8; }
 .dash-bar {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  align-items: stretch;
+  align-items: start;
   gap: 8px;
   padding: 5px 14px;
   background: #f1f3f9;
@@ -133,6 +133,26 @@ button.primary:hover { background: #1d4ed8; }
   font-size: 15px;
   font-weight: 800;
   color: #1e293b;
+}
+.dash-box.collapsed .dash-hd {
+  border-bottom: none;
+}
+.dash-box.collapsed .dash-list {
+  display: none;
+}
+.dash-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  font-size: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+  background: #ffffff;
+  color: #334155;
+  flex-shrink: 0;
 }
 .dash-box.alert-box.has-alert .dash-hd {
   background: #fef2f2;
@@ -222,6 +242,7 @@ button.primary:hover { background: #1d4ed8; }
 }
 td.pos.cov-f { background-color: #86efac !important; color: #14532d !important; }
 td.pos.cov-p { background-color: #fde047 !important; color: #713f12 !important; }
+td.pos.cov-none { background-color: #fecaca !important; color: #991b1b !important; }
 .d-tag {
   display: inline-block;
   padding: 0 4px;
@@ -620,7 +641,7 @@ td.n {
       <button id="refresh" class="primary">새로고침</button>
       <button id="resetFilter" title="필터 초기화 및 기본 화면으로 이동">필터 초기화</button>
       <span id="legendWeek" style="display:contents"></span>
-      <input id="q" type="search" placeholder="검색 (고객사 · 품번 · 품명…)" style="width:230px">
+      <input id="q" type="search" placeholder="검색 (쉼표 , 로 여러개: 품번, 품명…)" style="width:250px">
       <button id="calcBtn" title="간단 계산기 (사칙연산)">🧮 계산기</button>
     </div>
     <div class="meta">
@@ -677,7 +698,7 @@ const BULK_LABEL_MAP = {
 };
 
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&','<':'<','>':'>','"':'"'}[c]));
 let lastSync = null;
 const fmtT = d => d ? String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + ':' + String(d.getSeconds()).padStart(2,'0') : '';
 
@@ -727,6 +748,7 @@ const state = {
   catFilter: '',
   gubunFilter: '',
   custFilter: '',
+  dashCollapsed: { box1: false, box2: false },
   token: 0,
   filteredRows: [],
   ctx: null,
@@ -1535,7 +1557,6 @@ async function load(sheet, force, silent, retryCount, soft) {
       updatedAt: data.updatedAt,
       loading: data.hasMore
     };
-    let offset = FIRST_FETCH;
     if (!hasView) {
       full.indexed = buildIndex(full.values);
       state.cache[sheet] = full;
@@ -1787,17 +1808,21 @@ function updateDashPanels(indexed, head, gi, todayCol) {
       ).join('')
     : '<div class="dash-empty">TODAY ~ +7일 내 Bal. 음수 항목이 없습니다.</div>';
 
+  const c1 = !!state.dashCollapsed.box1;
+  const c2 = !!state.dashCollapsed.box2;
+
   bar.innerHTML =
-    '<div class="dash-box">' +
+    '<div class="dash-box' + (c1 ? ' collapsed' : '') + '">' +
       '<div class="dash-hd">' +
-        '<div class="dash-hd-left"><span class="dash-num">1</span><span>금일 납품 예정 (' + esc(todayLabel) + ')</span></div>' +
+        '<div class="dash-hd-left"><button type="button" class="dash-toggle" data-box="box1" title="접기/펼치기">' + (c1 ? '▸' : '▾') + '</button><span class="dash-num">1</span><span>금일 납품 예정 (' + esc(todayLabel) + ')</span></div>' +
         '<span class="dash-hd-sub"><b>' + todayDelivs.length + '</b>건 · 총 <b>' + totalDelivQty.toLocaleString() + '</b>개</span>' +
       '</div>' +
       '<div class="dash-list">' + box1ListHtml + '</div>' +
     '</div>' +
-    '<div class="dash-box alert-box' + (hasAlert ? ' has-alert' : '') + '">' +
+    '<div class="dash-box alert-box' + (hasAlert ? ' has-alert' : '') + (c2 ? ' collapsed' : '') + '">' +
       '<div class="dash-hd">' +
         '<div class="dash-hd-left">' +
+          '<button type="button" class="dash-toggle" data-box="box2" title="접기/펼치기">' + (c2 ? '▸' : '▾') + '</button>' +
           '<span class="dash-num">2</span>' +
           '<span>TODAY ~ +7일 Bal. (' + esc(todayLabel) + '~' + esc(endLabel) + ')</span>' +
           (hasAlert ? '<span class="dash-alert-badge">확인 필요</span>' : '<span class="dash-ok-badge">정상</span>') +
@@ -1817,6 +1842,11 @@ function computeDeliveryCov() {
   idx.forEach(it => { if (it.cov) it.cov = null; });
   const todayCol = state.ctx ? state.ctx.todayCol : -1;
   if (state.bulkReady !== true || todayCol < 0) return;
+
+  const startScanCol = state.ctx && state.ctx.cols && state.ctx.cols.length
+    ? state.ctx.cols[state.ctx.freeze || 0]
+    : 0;
+
   let s = 0;
   while (s < idx.length) {
     let e = s + 1;
@@ -1826,30 +1856,53 @@ function computeDeliveryCov() {
     const c = getBulkMatch({ pn: pn, bulkType: 'clean' }) || [0, 0];
     const stock = { kf: (w[0] || 0) + (c[0] || 0), rf: (w[1] || 0) + (c[1] || 0) };
     const cells = { kf: [], rf: [] };
+    let planRowCount = 0;
+
     for (let i = s; i < e; i++) {
       const it = idx[i];
-      if (String(it.gubun || '').replace(/\s+/g, '').indexOf('출하수량') !== -1 && !/납품/.test(it.gubun)) {
-        const sv = parseCellNum(it.row[todayCol]);
-        if (sv > 0) stock[/RF/i.test(it.pn) ? 'rf' : 'kf'] += sv;
+      const gClean = String(it.gubun || '').replace(/\s+/g, '');
+      const isShipRow = gClean.indexOf('출하수량') !== -1 && !/납품/.test(it.gubun);
+
+      if (isShipRow) {
+        const fromCol = Math.max(0, startScanCol);
+        for (let col = fromCol; col < it.row.length; col++) {
+          const sv = parseCellNum(it.row[col]);
+          if (sv > 0) stock[/RF/i.test(it.pn) ? 'rf' : 'kf'] += sv;
+        }
         continue;
       }
+
       if (!/납품/.test(it.gubun) || !/계획/.test(it.gubun)) continue;
+      if (planRowCount >= 4) continue;
+      planRowCount++;
       const t = /recycle/i.test(it.gubun) ? 'rf' : 'kf';
       for (let col = todayCol; col < it.row.length; col++) {
         const v = parseCellNum(it.row[col]);
         if (v > 0) cells[t].push({ it: it, col: col, v: v, ord: i });
       }
     }
+
     ['kf', 'rf'].forEach(t => {
       cells[t].sort((a, b) => (a.col - b.col) || (a.ord - b.ord));
       let pool = stock[t];
       cells[t].forEach(x => {
+        if (!x.it.cov) x.it.cov = {};
+        if (pool <= 0) {
+          x.it.cov[x.col] = {
+            s: 'none',
+            raw: t.toUpperCase() + '|' + stock[t] + '|0|' + x.v,
+            tip: t.toUpperCase() + ' 재고(세정+출하대기+출하 수량) ' + stock[t].toLocaleString() + '개 기준 · ' + x.v.toLocaleString() + '개 부족 (충족 0개)'
+          };
+          return;
+        }
         const take = Math.min(pool, x.v);
         pool -= take;
-        if (take > 0) {
-          if (!x.it.cov) x.it.cov = {};
-          x.it.cov[x.col] = { s: take >= x.v ? 'f' : 'p', raw: t.toUpperCase() + '|' + stock[t] + '|' + take + '|' + x.v, tip: t.toUpperCase() + ' 재고(세정+출하대기+출하 수량) ' + stock[t].toLocaleString() + '개 기준 · ' + take.toLocaleString() + '/' + x.v.toLocaleString() + '개 충족' };
-        }
+        const shortCnt = x.v - take;
+        x.it.cov[x.col] = {
+          s: shortCnt === 0 ? 'f' : 'p',
+          raw: t.toUpperCase() + '|' + stock[t] + '|' + take + '|' + x.v,
+          tip: t.toUpperCase() + ' 재고(세정+출하대기+출하 수량) ' + stock[t].toLocaleString() + '개 기준 · ' + take.toLocaleString() + '/' + x.v.toLocaleString() + '개 충족' + (shortCnt > 0 ? ' (' + shortCnt.toLocaleString() + '개 부족)' : '')
+        };
       });
     });
     s = e;
@@ -1968,8 +2021,17 @@ function renderVirtualBody(forceRender) {
         }
         let covTip = '';
         if (item.cov && item.cov[c] && cls.indexOf('pos') !== -1) {
-          cls += item.cov[c].s === 'f' ? ' cov-f' : ' cov-p';
-          covTip = item.cov[c].s === 'p' ? ' data-cov="' + esc(item.cov[c].raw) + '"' : ' title="' + esc(item.cov[c].tip) + '"';
+          const cv = item.cov[c];
+          if (cv.s === 'f') {
+            cls += ' cov-f';
+            covTip = ' title="' + esc(cv.tip) + '"';
+          } else if (cv.s === 'p') {
+            cls += ' cov-p';
+            covTip = ' data-cov="' + esc(cv.raw) + '" title="' + esc(cv.tip) + '"';
+          } else {
+            cls += ' cov-none';
+            covTip = ' data-cov="' + esc(cv.raw) + '" title="' + esc(cv.tip) + '"';
+          }
         }
         const dk = colDateKeys && colDateKeys[c] ? colDateKeys[c] : '';
         const dkAttr = dk ? ' data-date="' + esc(dk) + '"' : '';
@@ -1993,7 +2055,7 @@ function applyFilter(resetScroll) {
   const d = state.cache[state.sheet];
   if (!d || !d.indexed) return;
 
-  const q = state.q.trim().toLowerCase();
+  const terms = state.q.split(',').map(t => t.trim().toLowerCase()).filter(Boolean);
   const hasCat = !!state.catFilter;
   const hasGubun = !!state.gubunFilter;
   const hasCust = !!state.custFilter;
@@ -2002,8 +2064,8 @@ function applyFilter(resetScroll) {
     if (hasCat && item.cat !== state.catFilter) return false;
     if (hasGubun && item.gubun !== state.gubunFilter) return false;
     if (hasCust && item.cust !== state.custFilter) return false;
-    if (!q) return true;
-    return item.q.includes(q);
+    if (!terms.length) return true;
+    return terms.some(t => item.q.includes(t));
   });
   state.filteredRows = rows;
   if (state.ctx) {
@@ -2475,14 +2537,12 @@ function showBulkTip(item, e) {
   const cleanDates = isClean ? getBulkCleanDates(item) : [];
   const srcName = state.bulkInfo.sheetName || 'BULK RAW';
   const cleanPn = normPn(item.pn).toUpperCase();
-  const lrLabel = cleanPn.length >= 7 ? (cleanPn.slice(0, 3) + ' · ' + cleanPn.slice(-4)) : cleanPn;
 
   let bodyHtml = '';
   if (match) {
     const kfCnt = Number(match[0]) || 0;
     const rfCnt = Number(match[1]) || 0;
     const totalRows = isClean ? (Number(state.bulkInfo.cleanRows) || 0) : (isWait ? (Number(state.bulkInfo.waitRows) || 0) : getBulkItemsList(item.bulkType).length);
-    const mCol = state.bulkInfo.matchedCol || 'P';
     const dbg = state.bulkInfo.debug || '';
 
     let extraHtml = '';
@@ -2807,6 +2867,15 @@ function hideTip() {
 }
 
 $('dashBar').addEventListener('click', e => {
+  const tgl = e.target.closest('.dash-toggle[data-box]');
+  if (tgl) {
+    const boxKey = tgl.dataset.box;
+    state.dashCollapsed[boxKey] = !state.dashCollapsed[boxKey];
+    const boxEl = tgl.closest('.dash-box');
+    if (boxEl) boxEl.classList.toggle('collapsed', state.dashCollapsed[boxKey]);
+    tgl.textContent = state.dashCollapsed[boxKey] ? '▸' : '▾';
+    return;
+  }
   const itemEl = e.target.closest('.dash-item[data-pn]');
   if (!itemEl) return;
   const pn = itemEl.dataset.pn || '';
