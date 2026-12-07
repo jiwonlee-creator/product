@@ -1557,6 +1557,7 @@ async function load(sheet, force, silent, retryCount, soft) {
       updatedAt: data.updatedAt,
       loading: data.hasMore
     };
+    let offset = FIRST_FETCH;
     if (!hasView) {
       full.indexed = buildIndex(full.values);
       state.cache[sheet] = full;
@@ -1841,7 +1842,7 @@ function computeDeliveryCov() {
   const idx = d.indexed;
   idx.forEach(it => { if (it.cov) it.cov = null; });
   const todayCol = state.ctx ? state.ctx.todayCol : -1;
-  if (state.bulkReady !== true || todayCol < 0) return;
+  if (todayCol < 0) return;
 
   const startScanCol = state.ctx && state.ctx.cols && state.ctx.cols.length
     ? state.ctx.cols[state.ctx.freeze || 0]
@@ -1851,23 +1852,26 @@ function computeDeliveryCov() {
   while (s < idx.length) {
     let e = s + 1;
     while (e < idx.length && !idx[e].isFirst) e++;
-    const pn = idx[s].pn;
-    const w = getBulkMatch({ pn: pn, bulkType: 'wait' }) || [0, 0];
-    const c = getBulkMatch({ pn: pn, bulkType: 'clean' }) || [0, 0];
-    const stock = { kf: (w[0] || 0) + (c[0] || 0), rf: (w[1] || 0) + (c[1] || 0) };
+
+    const rowStock = { kf: 0, rf: 0 };
     const cells = { kf: [], rf: [] };
     let planRowCount = 0;
 
     for (let i = s; i < e; i++) {
       const it = idx[i];
       const gClean = String(it.gubun || '').replace(/\s+/g, '');
+      const isCleanOrWait = gClean === '세정' || gClean.indexOf('출하대기') !== -1;
       const isShipRow = gClean.indexOf('출하수량') !== -1 && !/납품/.test(it.gubun);
 
-      if (isShipRow) {
-        const fromCol = Math.max(0, startScanCol);
+      if (isCleanOrWait || isShipRow) {
+        const fromCol = isShipRow ? todayCol : Math.max(0, startScanCol);
+        let sumRow = 0;
         for (let col = fromCol; col < it.row.length; col++) {
           const sv = parseCellNum(it.row[col]);
-          if (sv > 0) stock[/RF/i.test(it.pn) ? 'rf' : 'kf'] += sv;
+          if (sv > 0) sumRow += sv;
+        }
+        if (sumRow > 0) {
+          rowStock[/recycle/i.test(it.gubun) || /RF/i.test(it.pn) ? 'rf' : 'kf'] += sumRow;
         }
         continue;
       }
@@ -1884,14 +1888,14 @@ function computeDeliveryCov() {
 
     ['kf', 'rf'].forEach(t => {
       cells[t].sort((a, b) => (a.col - b.col) || (a.ord - b.ord));
-      let pool = stock[t];
+      let pool = rowStock[t];
       cells[t].forEach(x => {
         if (!x.it.cov) x.it.cov = {};
         if (pool <= 0) {
           x.it.cov[x.col] = {
             s: 'none',
-            raw: t.toUpperCase() + '|' + stock[t] + '|0|' + x.v,
-            tip: t.toUpperCase() + ' 재고(세정+출하대기+출하 수량) ' + stock[t].toLocaleString() + '개 기준 · ' + x.v.toLocaleString() + '개 부족 (충족 0개)'
+            raw: t.toUpperCase() + '|' + rowStock[t] + '|0|' + x.v,
+            tip: t.toUpperCase() + ' 재고(세정+출하대기+오늘이후출하) ' + rowStock[t].toLocaleString() + '개 기준 · ' + x.v.toLocaleString() + '개 부족 (충족 0개)'
           };
           return;
         }
@@ -1900,8 +1904,8 @@ function computeDeliveryCov() {
         const shortCnt = x.v - take;
         x.it.cov[x.col] = {
           s: shortCnt === 0 ? 'f' : 'p',
-          raw: t.toUpperCase() + '|' + stock[t] + '|' + take + '|' + x.v,
-          tip: t.toUpperCase() + ' 재고(세정+출하대기+출하 수량) ' + stock[t].toLocaleString() + '개 기준 · ' + take.toLocaleString() + '/' + x.v.toLocaleString() + '개 충족' + (shortCnt > 0 ? ' (' + shortCnt.toLocaleString() + '개 부족)' : '')
+          raw: t.toUpperCase() + '|' + rowStock[t] + '|' + take + '|' + x.v,
+          tip: t.toUpperCase() + ' 재고(세정+출하대기+오늘이후출하) ' + rowStock[t].toLocaleString() + '개 기준 · ' + take.toLocaleString() + '/' + x.v.toLocaleString() + '개 충족' + (shortCnt > 0 ? ' (' + shortCnt.toLocaleString() + '개 부족)' : '')
         };
       });
     });
@@ -2435,7 +2439,7 @@ function showCovTip(td, e) {
       '<div class="pn-tip-box"><span class="pn-tip-lbl">부족</span><span class="pn-tip-val" style="color:#b91c1c">' + (need - take).toLocaleString() + '개</span></div>' +
       '<div class="pn-tip-box"><span class="pn-tip-lbl">충족 / 필요</span><span class="pn-tip-val">' + take.toLocaleString() + ' / ' + need.toLocaleString() + '개</span></div>' +
     '</div>' +
-    '<div class="pn-tip-hint">' + esc(p[0] || '') + ' 세정 + 출하대기 + 출하 수량 합계 ' + stock.toLocaleString() + '개를 빠른 날짜부터 소진한 결과입니다.</div>';
+    '<div class="pn-tip-hint">' + esc(p[0] || '') + ' 세정 + 출하대기 + 오늘이후출하 합계 ' + stock.toLocaleString() + '개를 빠른 날짜부터 소진한 결과입니다.</div>';
   tipEl.style.display = 'block';
   positionTip(e);
 }
