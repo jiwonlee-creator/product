@@ -596,7 +596,7 @@ td.n {
 <body>
 <div id="gate" style="position:fixed;inset:0;z-index:20000;background:#f1f5f9;display:flex;align-items:center;justify-content:center">
   <div style="background:#fff;border:1px solid #cbd5e1;border-top:3px solid #2563eb;border-radius:8px;padding:26px 30px;width:320px;box-shadow:0 10px 26px rgba(15,23,42,.15);text-align:center">
-    <div style="font-size:19px;font-weight:800;margin-bottom:14px">공정 진행현황</div>
+    <div style="font-size:19px;font-weight:800;margin-bottom:14px">현재 비밀번호 : 1234</div>
     <input id="gatePw" type="password" placeholder="비밀번호" autocomplete="off" style="width:100%;height:38px;font-size:16px;margin-bottom:10px">
     <button id="gateBtn" class="primary" style="width:100%;height:38px;font-size:16px">확인</button>
     <div id="gateMsg" style="margin-top:10px;color:#dc2626;font-size:14px;min-height:20px;font-weight:700"></div>
@@ -654,7 +654,7 @@ td.n {
 </div>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbzjyKSlxDfwBlbWnE78U2CbAG8Dhu1DE8R_hlvmq4NYKYoE7DmCuwnEUcZwqquTSTp86Q/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwhQ8QmIqiuNUr4l8QbcT1oZRE5tta0UmDc4FpHUKucDAeH7mP6ZLjxDQ3YqNUNsWLfEA/exec';
 const DEFAULT_SHEET = '공정현황_백엔드_AI';
 let MEMKEY = '';
 function KEYQ() { return encodeURIComponent(MEMKEY); }
