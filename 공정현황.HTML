@@ -594,6 +594,14 @@ td.n {
 </style>
 </head>
 <body>
+<div id="gate" style="position:fixed;inset:0;z-index:20000;background:#f1f5f9;display:flex;align-items:center;justify-content:center">
+  <div style="background:#fff;border:1px solid #cbd5e1;border-top:3px solid #2563eb;border-radius:8px;padding:26px 30px;width:320px;box-shadow:0 10px 26px rgba(15,23,42,.15);text-align:center">
+    <div style="font-size:19px;font-weight:800;margin-bottom:14px">공정 진행현황</div>
+    <input id="gatePw" type="password" placeholder="비밀번호" autocomplete="off" style="width:100%;height:38px;font-size:16px;margin-bottom:10px">
+    <button id="gateBtn" class="primary" style="width:100%;height:38px;font-size:16px">확인</button>
+    <div id="gateMsg" style="margin-top:10px;color:#dc2626;font-size:14px;min-height:20px;font-weight:700"></div>
+  </div>
+</div>
 <div class="app">
   <header>
     <h1>공정 진행현황</h1>
@@ -648,15 +656,9 @@ td.n {
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbzjyKSlxDfwBlbWnE78U2CbAG8Dhu1DE8R_hlvmq4NYKYoE7DmCuwnEUcZwqquTSTp86Q/exec';
 const DEFAULT_SHEET = '공정현황_백엔드_AI';
-function KEYQ() {
-  let k = '';
-  try { k = localStorage.getItem('KNJ_ACCESS_KEY') || ''; } catch (e) {}
-  if (!k) {
-    k = (window.prompt('접속 키를 입력하세요') || '').trim();
-    if (k) { try { localStorage.setItem('KNJ_ACCESS_KEY', k); } catch (e) {} }
-  }
-  return encodeURIComponent(k);
-}
+let MEMKEY = '';
+function KEYQ() { return encodeURIComponent(MEMKEY); }
+try { localStorage.removeItem('KNJ_ACCESS_KEY'); } catch (e) {}
 const FIRST_FETCH = 450;
 const PAGE_FETCH = 250;
 const PAGE_PAR = 3;
@@ -1245,7 +1247,7 @@ async function fetchPage1(sheet, offset, limit, force, timeoutMs) {
   let data;
   try { data = JSON.parse(txt); } catch (e) { throw new Error('JSON 응답 오류가 발생했습니다.'); }
   if (data.status !== 'success') {
-    if (data.message === 'AUTH') { try { localStorage.removeItem('KNJ_ACCESS_KEY'); } catch (e) {} location.reload(); }
+    if (data.message === 'AUTH') location.reload();
     throw new Error(data.message || '오류');
   }
   return data;
@@ -3215,7 +3217,7 @@ try {
   if (oSaved && (Array.isArray(oSaved.items) || Array.isArray(oSaved.planItems))) setOutWipInfo(oSaved, false);
 } catch (e) {}
 
-(async function init() {
+async function init() {
   try { localStorage.removeItem(LS_KEY); } catch (e) {}
   const snap = await loadSnapshot();
   if (snap && snap.sheet === DEFAULT_SHEET) {
@@ -3231,7 +3233,7 @@ try {
     setTimeout(() => goToday(true), 20);
   }
   load(DEFAULT_SHEET, false, true, 0).then(() => { if (!snap) setTimeout(() => goToday(true), 20); });
-})();
+}
 
 const POLL_SEC = 15;
 let verLast = null, pollTimer = null;
@@ -3266,10 +3268,34 @@ async function pollVer() {
   pollTimer = setTimeout(pollVer, POLL_SEC * 1000);
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) pollVer(); });
-setTimeout(pollVer, 3000);
 
 const AUTO_SEC = 300;
-setInterval(() => { if (!document.hidden && !(state.cache[state.sheet] && state.cache[state.sheet].loading)) load(state.sheet, false, true, 0); }, AUTO_SEC * 1000);
+function startAuto() { setInterval(() => { if (!document.hidden && !(state.cache[state.sheet] && state.cache[state.sheet].loading)) load(state.sheet, false, true, 0); }, AUTO_SEC * 1000); }
+function startApp() { init(); setTimeout(pollVer, 3000); startAuto(); }
+(function () {
+  const gate = $('gate'), pw = $('gatePw'), msg = $('gateMsg'), btn = $('gateBtn');
+  let busyG = false;
+  async function tryLogin() {
+    if (busyG) return;
+    const k = pw.value;
+    if (!k) { msg.textContent = '비밀번호를 입력하세요.'; return; }
+    busyG = true; btn.disabled = true; msg.textContent = '확인 중…';
+    try {
+      const res = await fetch(API_URL + '?k=' + encodeURIComponent(k) + '&action=ver&_=' + Date.now());
+      const v = await res.json();
+      if (v && v.status === 'success') {
+        MEMKEY = k; gate.style.display = 'none'; pw.value = '';
+        startApp();
+        return;
+      }
+      msg.textContent = '비밀번호가 올바르지 않습니다.';
+    } catch (e) { msg.textContent = '서버에 연결할 수 없습니다. 잠시 후 다시 시도하세요.'; }
+    busyG = false; btn.disabled = false; pw.select();
+  }
+  btn.addEventListener('click', tryLogin);
+  pw.addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
+  pw.focus();
+})();
 </script>
 </body>
 </html>
