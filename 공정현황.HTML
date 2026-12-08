@@ -2766,7 +2766,6 @@ function showOutPlanPop(item, dateKey, e) {
   const cleanPn = normPn(pn).toUpperCase();
   const srcName = (state.outWipInfo && state.outWipInfo.sheetName) || '협력사 재공';
   const list = getOutPlanMatch(item, erpPopDateKey);
-  const allDates = getOutPlanAllDates(item);
 
   let innerHtml = '';
   if (!list) {
@@ -2782,11 +2781,6 @@ function showOutPlanPop(item, dateKey, e) {
         : '<div class="erp-sn-none">' + (erpPopDateKey ? esc(erpPopDateKey) + ' 입고 예정 내역이 없습니다.' : '입고 예정 내역이 없습니다.') + '</div>') +
       '</div>';
 
-    if (allDates.length > 0) {
-      innerHtml +=
-        '<div class="erp-sec"><div class="erp-sec-hd"><span>전체 입고 예정일</span><span style="color:#64748b">' + allDates.length + '일</span></div>' +
-        '<div class="pn-tip-dates">' + allDates.map(d => '<span class="pn-tip-d-pill">' + esc(d[0]) + ': ' + d[1].toLocaleString() + '개</span>').join('') + '</div></div>';
-    }
   }
 
   erpPopEl.classList.remove('bulk-wait', 'bulk-clean');
@@ -2904,11 +2898,6 @@ $('wrap').addEventListener('click', e => {
   if (!tr) return;
   const item = state.filteredRows[Number(tr.dataset.idx)];
   if (!item) return;
-
-  if (td.dataset.cov && (td.classList.contains('cov-p') || td.classList.contains('cov-none'))) {
-    showCovPop(td, e);
-    return;
-  }
 
   if (!isNumberCell(td)) return;
 
