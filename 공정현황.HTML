@@ -400,6 +400,9 @@ td.n { background-color: #fee2e2 !important; color: #b91c1c !important; font-wei
 }
 .sel-sum b { color: #fde047; font-weight: 800; margin-right: 10px; }
 .sel-sum .sep { color: #64748b; margin: 0 8px 0 0; }
+.rng-box { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }
+.rng-box input { width: 70px; text-align: center; }
+.rng-box.on select, .rng-box.on input.has { border-color: var(--primary); background: #eff6ff; }
 .live { font-size: 15px; font-weight: 700; color: #15803d; }
 .live.off { color: #b45309; }
 .msg { padding: 48px 20px; text-align: center; color: var(--txt-sub); font-size: 17px; }
@@ -432,6 +435,12 @@ td.n { background-color: #fee2e2 !important; color: #b91c1c !important; font-wei
       <span id="legendWeek" style="display:contents"></span>
       <input id="q" type="search" placeholder="검색 (쉼표 , 로 여러개: 품번, 품명…)" style="width:250px">
       <button id="calcBtn" title="간단 계산기 (사칙연산)">🧮 계산기</button>
+      <span class="rng-box" title="외경/두께 범위에 들어가는 품번만 표시">
+        <select id="rngKind"><option value="g">외경</option><option value="h">두께</option></select>
+        <input id="rngMin" type="text" inputmode="decimal" placeholder="최소" autocomplete="off">
+        <span>~</span>
+        <input id="rngMax" type="text" inputmode="decimal" placeholder="최대" autocomplete="off">
+      </span>
     </div>
     <div class="meta">
       <span id="meta" style="display:contents"></span>
@@ -561,6 +570,7 @@ const state = {
   exactPnFilter: '',
   catFilter: '',
   gubunFilter: '',
+  rngKind: 'g', rngMin: null, rngMax: null,
   gubunOptions: [],
   custFilter: '',
   dashAllCollapsed: false,
@@ -2087,6 +2097,17 @@ function applyFilter(resetScroll) {
   const terms = state.q.split(',').map(t => t.trim().toLowerCase()).filter(Boolean);
   const hasCat = !!state.catFilter;
   const hasGubun = !!state.gubunFilter;
+  const hasRng = state.rngMin !== null || state.rngMax !== null;
+  const rngOk = pn => {
+    const m = getPartMatch(pn);
+    if (!m) return false;
+    const mm = String(state.rngKind === 'h' ? m[1] : m[0]).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    if (!mm) return false;
+    const v = parseFloat(mm[0]);
+    if (state.rngMin !== null && v < state.rngMin) return false;
+    if (state.rngMax !== null && v > state.rngMax) return false;
+    return true;
+  };
 
   const rows = d.indexed.filter(item => {
     if (exactPn) {
@@ -2099,6 +2120,7 @@ function applyFilter(resetScroll) {
     if (hasCat && item.cat !== state.catFilter) return false;
     if (hasGubun && item.gubun !== state.gubunFilter) return false;
     if (state.custFilter && item.cust !== state.custFilter) return false;
+    if (hasRng && !rngOk(item.pn)) return false;
     if (!terms.length) return true;
     return terms.some(t => item.q.includes(t));
   });
@@ -2124,6 +2146,9 @@ function resetFilters() {
   state.catFilter = '';
   state.gubunFilter = '';
   state.custFilter = '';
+  state.rngMin = null; state.rngMax = null;
+  ['rngMin', 'rngMax'].forEach(id => { const e = $(id); if (e) { e.value = ''; e.classList.remove('has'); } });
+  const rb = document.querySelector('.rng-box'); if (rb) rb.classList.remove('on');
   const qEl = $('q');
   if (qEl) qEl.value = '';
   const gfEl = $('gubunHdSelect');
@@ -3072,6 +3097,25 @@ $('wrap').addEventListener('scroll', () => {
   requestAnimationFrame(() => { scrollTicking = false; renderVirtualBody(false); });
 }, { passive: true });
 
+function onRngInput() {
+  const num = id => {
+    const el = $(id);
+    const s = String(el.value || '').replace(/,/g, '').trim();
+    const n = s === '' ? null : parseFloat(s);
+    const ok = n !== null && !isNaN(n);
+    el.classList.toggle('has', ok);
+    return ok ? n : null;
+  };
+  state.rngKind = $('rngKind').value;
+  state.rngMin = num('rngMin');
+  state.rngMax = num('rngMax');
+  document.querySelector('.rng-box').classList.toggle('on', state.rngMin !== null || state.rngMax !== null);
+  if (state.rngMin !== null && state.rngMax !== null && state.rngMin > state.rngMax) {
+    const t = state.rngMin; state.rngMin = state.rngMax; state.rngMax = t;
+  }
+  applyFilter(true);
+}
+['rngKind', 'rngMin', 'rngMax'].forEach(id => $(id).addEventListener('input', onRngInput));
 $('q').addEventListener('input', e => { state.q = e.target.value; applyFilter(true); });
 $('wrap').addEventListener('change', e => {
   const sel = e.target.closest('#gubunHdSelect');
