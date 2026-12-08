@@ -303,18 +303,60 @@ header .tabs { display: flex; gap: 4px; align-items: flex-end; margin-left: 6px;
 }
 .tab:hover { background: #e2e8f0; }
 .tab.on { background: #2563eb; border-color: #2563eb; color: #fff; }
-.sum-view { display: none; flex: 1; overflow: auto; background: var(--surface); padding: 10px 14px 0; }
+.sum-view { display: none; flex: 1; overflow: hidden; background: var(--surface); padding: 10px 12px 10px; }
 .app.tab-sum .toolbar-sub, .app.tab-sum .cust-bar, .app.tab-sum .dash-bar, .app.tab-sum .wrap { display: none !important; }
-.app.tab-sum .sum-view { display: block; }
+.app.tab-sum .sum-view { display: flex; flex-direction: column; }
 .sum-hd { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
 .sum-hd b { font-size: 17px; font-weight: 800; }
 .sum-hd span { color: var(--txt-sub); font-size: 15px; }
-.sum-chk-wrap { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; font-weight: 800; user-select: none; }
-.sum-chk-wrap input[type="checkbox"] { width: 15px; height: 15px; margin: 0; cursor: pointer; accent-color: var(--primary); }
+.sum-chk-wrap { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; font-weight: 800; font-size: 16.5px; color: #0f172a; user-select: none; padding: 0 2px; }
+.sum-chk-wrap input[type="checkbox"].sum-m-chk { width: 18px; height: 18px; margin: 0; cursor: pointer; accent-color: var(--primary); flex-shrink: 0; }
 .sum-btn { height: 28px; padding: 0 10px; font-size: 15px; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff; cursor: pointer; }
 .sum-btn:hover { background: #f1f5f9; }
-.sum-tbl { border-collapse: separate; border-spacing: 0; min-width: 480px; }
-.sum-tbl th, .sum-tbl td { border-right: 1px solid var(--grid); border-bottom: 1px solid var(--grid); padding: 0 10px; line-height: 26px; height: 27px; white-space: nowrap; }
+
+.sum-body { display: flex; gap: 10px; flex: 1; min-height: 0; align-items: stretch; }
+.sum-tbl-wrap { flex: 0 1 auto; max-width: calc(100% - 340px); min-width: fit-content; overflow: auto; }
+.sum-charts-col {
+  flex: 1; min-width: 320px; display: flex; flex-direction: column; gap: 8px;
+  height: 100%; min-height: 0; overflow: hidden;
+}
+.sum-chart-card {
+  border: 1px solid var(--grid); border-radius: 6px; background: #ffffff;
+  overflow: hidden; display: flex; flex-direction: column; flex: 1 1 0; min-height: 0;
+}
+.sum-chart-hd {
+  padding: 6px 12px; background: var(--hd-bg); border-bottom: 1px solid var(--grid);
+  font-size: 15px; font-weight: 800; color: var(--txt); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
+}
+.sum-chart-sub { font-size: 13px; font-weight: 700; color: #2563eb; }
+.sum-chart-list { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 12px; background: #ffffff; }
+.sum-chart-row {
+  display: grid; grid-template-columns: 120px 1fr 58px; align-items: center; gap: 8px;
+  padding: 4px 2px; border-bottom: 1px dashed #e2e8f0; font-size: 14.5px; cursor: pointer;
+}
+.sum-chart-row.cmp-row { grid-template-columns: 120px 1fr 86px; }
+.sum-chart-row:hover { background: #eff6ff; }
+.sum-chart-lbl { font-weight: 800; color: #0f172a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; }
+.sum-chart-track { height: 15px; background: #e2e8f0; border-radius: 3px; overflow: hidden; position: relative; }
+.sum-chart-fill { height: 100%; background: #2563eb; transition: width 0.15s ease; }
+.sum-chart-fill.done { background: #16a34a; }
+.sum-chart-fill.mid { background: #eab308; }
+.sum-chart-fill.plan-bar { background: #60a5fa; }
+.sum-chart-fill.ship-bar { background: #0891b2; }
+.sum-chart-val { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; color: #1e293b; font-size: 14.5px; }
+.sum-cmp-pair { display: flex; flex-direction: column; gap: 3px; }
+.sum-cmp-line { display: flex; align-items: center; gap: 4px; height: 8px; }
+.sum-cmp-mini-trk { flex: 1; height: 7px; background: #f1f5f9; border-radius: 2px; overflow: hidden; }
+.sum-cmp-txt { font-size: 13px; font-weight: 800; color: #334155; min-width: 82px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 1150px) {
+  .sum-body { flex-direction: column; overflow: auto; }
+  .sum-tbl-wrap { max-width: none; min-width: 0; overflow: visible; flex: none; }
+  .sum-charts-col { width: 100%; min-width: 0; height: auto; overflow: visible; }
+  .sum-chart-card { flex: none; min-height: 200px; }
+}
+
+.sum-tbl { border-collapse: separate; border-spacing: 0; width: max-content; }
+.sum-tbl th, .sum-tbl td { border-right: 1px solid var(--grid); border-bottom: 1px solid var(--grid); padding: 0 8px; line-height: 25px; height: 26px; white-space: nowrap; font-size: 14px; }
 .sum-tbl thead th { position: sticky; top: 0; z-index: 2; background: var(--hd-bg); font-weight: 800; border-top: 1px solid var(--grid); }
 .sum-tbl th:first-child, .sum-tbl td:first-child { border-left: 1px solid var(--grid); }
 .sum-tbl td.t { text-align: left; }
@@ -322,7 +364,7 @@ header .tabs { display: flex; gap: 4px; align-items: flex-end; margin-left: 6px;
 .sum-tbl td.tot, .sum-tbl th.tot { background: #fef9c3; font-weight: 800; }
 .sum-tbl tbody tr:hover td { background: #eff6ff; cursor: pointer; }
 .sum-tbl tfoot td { position: sticky; bottom: 0; background: #86efac; font-weight: 800; border-top: 2px solid var(--grid-dark); }
-.sum-tbl thead tr.sub th { top: 27px; font-size: 14px; font-weight: 700; }
+.sum-tbl thead tr.sub th { top: 26px; font-size: 13.5px; font-weight: 700; }
 .sum-tbl th.sub-s, .sum-tbl td.ship { background: #ecfeff; color: #155e75; }
 .sum-tbl td.ship.zero { color: #cbd5e1; }
 .sum-tbl td.tot.ship, .sum-tbl th.tot.sub-s { background: #cffafe; }
@@ -769,6 +811,7 @@ const state = {
 };
 
 const CUST_PREFIX = {
+  KNJ: '자사',
   SSE: '삼성전자', SSR: '삼성(설비연)', WDX: '월덱스', HNX: 'SK하이닉스', NST: 'NSTD',
   KKQ: '금강쿼츠', SNV: 'Beijing Crystal', SIN: '신운반도체', ZNI: 'ZNIC', OSM: 'ONSEMI',
   TES: '테스', DLS: '대보LS', SKS: 'SK실트론', DSS: '디에스솔테크', TTJ: '태진',
@@ -2415,10 +2458,84 @@ function renderSummary() {
     grandShip += b.shipTotal;
   });
   const mLbl = m => m.replace('.', '년 ') + '월';
+
+  const td = todayStr();
+  const todayYm = td ? td.slice(0, 4) + '.' + td.slice(5, 7) : '';
+  const ymActive = todayYm && r.mkeys.includes(todayYm) && isMonthChecked(todayYm);
+
+  const monthProdRows = ymActive
+    ? r.rows
+        .filter(b => (b.sum[todayYm] || 0) > 0 || (b.ship[todayYm] || 0) > 0)
+        .map(b => ({
+          pn: b.pn,
+          nm: b.nm,
+          cust: String(b.cust || '').trim(),
+          plan: b.sum[todayYm] || 0,
+          ship: b.ship[todayYm] || 0
+        }))
+    : [];
+
+  // 차트 1: 제품별 납품진행률(%)
+  const chart1Html = monthProdRows.length
+    ? monthProdRows.map(x => {
+        const rawPct = x.plan > 0 ? Math.round((x.ship / x.plan) * 100) : (x.ship > 0 ? 100 : 0);
+        const barW = Math.min(100, rawPct);
+        const cls = rawPct >= 100 ? 'done' : (rawPct > 0 ? 'mid' : '');
+        return '<div class="sum-chart-row" data-pn="' + esc(x.pn) + '" title="' + esc(x.pn + ' · 출하 ' + x.ship.toLocaleString() + ' / 계획 ' + x.plan.toLocaleString() + ' (' + rawPct + '%)') + '">' +
+          '<span class="sum-chart-lbl">' + esc(x.pn) + '</span>' +
+          '<div class="sum-chart-track"><div class="sum-chart-fill ' + cls + '" style="width:' + barW + '%"></div></div>' +
+          '<span class="sum-chart-val">' + rawPct + '%</span>' +
+        '</div>';
+      }).join('')
+    : '<div class="msg" style="padding:18px">TODAY 기준 월(' + esc(todayYm || '-') + ') 체크 시 표시됩니다.</div>';
+
+  // 차트 2: 제품별 납품 계획 vs 출하 수량 비교
+  const maxQty = Math.max(1, ...monthProdRows.map(x => Math.max(x.plan, x.ship)));
+  const chart2Html = monthProdRows.length
+    ? monthProdRows.map(x => {
+        const pW = Math.min(100, Math.round((x.plan / maxQty) * 100));
+        const sW = Math.min(100, Math.round((x.ship / maxQty) * 100));
+        return '<div class="sum-chart-row cmp-row" data-pn="' + esc(x.pn) + '" title="' + esc(x.pn + ' · 계획 ' + x.plan.toLocaleString() + ' / 출하 ' + x.ship.toLocaleString()) + '">' +
+          '<span class="sum-chart-lbl">' + esc(x.pn) + '</span>' +
+          '<div class="sum-cmp-pair">' +
+            '<div class="sum-cmp-line"><div class="sum-cmp-mini-trk"><div class="sum-chart-fill plan-bar" style="width:' + pW + '%"></div></div></div>' +
+            '<div class="sum-cmp-line"><div class="sum-cmp-mini-trk"><div class="sum-chart-fill ship-bar" style="width:' + sW + '%"></div></div></div>' +
+          '</div>' +
+          '<span class="sum-cmp-txt">' + x.ship.toLocaleString() + '/' + x.plan.toLocaleString() + '</span>' +
+        '</div>';
+      }).join('')
+    : '<div class="msg" style="padding:18px">TODAY 기준 월(' + esc(todayYm || '-') + ') 체크 시 표시됩니다.</div>';
+
+  // 차트 3: 고객사별 납품진행률 요약 ('미지정' 제외)
+  const custMap = {};
+  monthProdRows.forEach(x => {
+    if (!x.cust || x.cust === '미지정') return;
+    if (!custMap[x.cust]) custMap[x.cust] = { cust: x.cust, plan: 0, ship: 0 };
+    custMap[x.cust].plan += x.plan;
+    custMap[x.cust].ship += x.ship;
+  });
+  const custArr = Object.keys(custMap).map(k => custMap[k]);
+  const chart3Html = custArr.length
+    ? custArr.map(c => {
+        const rawPct = c.plan > 0 ? Math.round((c.ship / c.plan) * 100) : (c.ship > 0 ? 100 : 0);
+        const barW = Math.min(100, rawPct);
+        const cls = rawPct >= 100 ? 'done' : (rawPct > 0 ? 'mid' : '');
+        return '<div class="sum-chart-row" data-cust="' + esc(c.cust) + '" title="' + esc(c.cust + ' · 출하 ' + c.ship.toLocaleString() + ' / 계획 ' + c.plan.toLocaleString() + ' (' + rawPct + '%)') + '">' +
+          '<span class="sum-chart-lbl">' + esc(c.cust) + '</span>' +
+          '<div class="sum-chart-track"><div class="sum-chart-fill ' + cls + '" style="width:' + barW + '%"></div></div>' +
+          '<span class="sum-chart-val">' + rawPct + '%</span>' +
+        '</div>';
+      }).join('')
+    : '<div class="msg" style="padding:18px">TODAY 기준 월(' + esc(todayYm || '-') + ') 체크 시 표시됩니다.</div>';
+
+  const ymTitle = todayYm ? mLbl(todayYm) : 'TODAY 월';
+
   let html = '<div class="sum-hd"><b>납품 제품별 수량</b>' +
     '<button type="button" class="sum-btn" id="sumCheckAll">전체 체크</button>' +
     '<button type="button" class="sum-btn" id="sumUncheckAll">전체 해제</button>' +
     '</div>';
+
+  html += '<div class="sum-body"><div class="sum-tbl-wrap">';
   html += '<table class="sum-tbl"><thead><tr><th rowspan="2">고객사</th><th rowspan="2">품번</th><th rowspan="2">품명</th>' +
     r.mkeys.map(m => {
       const checked = isMonthChecked(m);
@@ -2442,6 +2559,23 @@ function renderSummary() {
       : '<td class="num">-</td><td class="num">-</td>').join('') +
     '<td class="num">' + grand.toLocaleString() + '</td><td class="num">' + grandShip.toLocaleString() + '</td></tr></tfoot></table>';
   if (!r.rows.length) html += '<div class="msg">체크된 월에 납품 계획·출하 수량이 없습니다.</div>';
+  html += '</div>';
+
+  html += '<div class="sum-charts-col">' +
+    '<div class="sum-chart-card">' +
+      '<div class="sum-chart-hd"><span>1. 제품별 납품진행률</span><span class="sum-chart-sub">' + esc(ymTitle) + '</span></div>' +
+      '<div class="sum-chart-list">' + chart1Html + '</div>' +
+    '</div>' +
+    '<div class="sum-chart-card">' +
+      '<div class="sum-chart-hd"><span>2. 제품별 출하 / 계획 비교</span><span class="sum-chart-sub">상:계획 · 하:출하</span></div>' +
+      '<div class="sum-chart-list">' + chart2Html + '</div>' +
+    '</div>' +
+    '<div class="sum-chart-card">' +
+      '<div class="sum-chart-hd"><span>3. 고객사별 납품진행률</span><span class="sum-chart-sub">' + esc(ymTitle) + '</span></div>' +
+      '<div class="sum-chart-list">' + chart3Html + '</div>' +
+    '</div>' +
+  '</div></div>';
+
   box.innerHTML = html;
 }
 
@@ -3419,9 +3553,20 @@ $('sumView').addEventListener('click', e => {
     renderSummary();
     return;
   }
-  const tr = e.target.closest('tr[data-pn]');
-  if (!tr) return;
-  const pn = tr.dataset.pn || '';
+  const custRow = e.target.closest('.sum-chart-row[data-cust]');
+  if (custRow) {
+    const c = custRow.dataset.cust || '';
+    state.custFilter = c;
+    state.exactPnFilter = '';
+    populateCustBar(state.cache[state.sheet] && state.cache[state.sheet].indexed);
+    refreshDashByCust();
+    setTab('main');
+    applyFilter(true);
+    return;
+  }
+  const rowEl = e.target.closest('tr[data-pn], .sum-chart-row[data-pn]');
+  if (!rowEl) return;
+  const pn = rowEl.dataset.pn || '';
   state.exactPnFilter = pn;
   setTab('main');
   applyFilter(true);
@@ -3540,4 +3685,3 @@ function startApp() { init(); setTimeout(pollVer, 3000); startAuto(); }
 </script>
 </body>
 </html>
-```[cite: 1, 9, 10, 11]
