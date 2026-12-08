@@ -68,11 +68,12 @@ button.primary:hover { background: #1d4ed8; }
 
 .toolbar-sub {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 6px; padding: 5px 14px;
+  gap: 8px; padding: 5px 48px; width: 100%; min-width: 100%;
   background: #f8fafc;
   border-bottom: 1px solid var(--grid);
 }
 .legend { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+#legendWeek { display: none !important; }
 .chip {
   display: inline-flex; align-items: center; gap: 4px;
   padding: 2px 7px; border-radius: 3px; font-size: 15px; font-weight: 700;
@@ -81,15 +82,18 @@ button.primary:hover { background: #1d4ed8; }
 }
 .chip:hover { background: #f1f5f9; }
 .chip.active { outline: 2px solid #334155; outline-offset: 0px; }
-.chip .swatch {
-  width: 12px; height: 12px;
-  border: 1px solid #94a3b8;
-}
 .meta {
   color: var(--txt-sub); font-size: 15px;
   display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
 }
 .meta b { color: var(--txt); font-weight: 700; }
+.presence-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 1px 8px; border-radius: 999px;
+  font-size: 14px; font-weight: 800;
+  background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+  cursor: default; user-select: none;
+}
 
 .cust-bar { display: none; flex-wrap: wrap; gap: 5px; padding: 5px 14px; background: #f8fafc; border-bottom: 1px solid var(--grid); }
 .cust-bar .chip { height: 28px; }
@@ -115,192 +119,59 @@ button.primary:hover { background: #1d4ed8; }
   flex-direction: column;
   min-width: 0;
 }
-.dash-box.alert-box {
-  border-left-color: #94a3b8;
-}
-.dash-box.alert-box.has-alert {
-  border-color: #fca5a5;
-  border-left: 3px solid #dc2626;
-}
+.dash-box.alert-box { border-left-color: #94a3b8; }
+.dash-box.alert-box.has-alert { border-color: #fca5a5; border-left: 3px solid #dc2626; }
 .dash-hd {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 4px 8px;
-  background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
-  font-size: 15px;
-  font-weight: 800;
-  color: #1e293b;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 4px 8px; background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+  font-size: 15px; font-weight: 800; color: #1e293b;
 }
-.dash-bar.collapsed .dash-hd {
-  border-bottom: none;
-}
-.dash-bar.collapsed .dash-list {
-  display: none;
-}
-.dash-hd-right {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
+.dash-bar.collapsed .dash-hd { border-bottom: none; }
+.dash-bar.collapsed .dash-list { display: none; }
+.dash-hd-right { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .dash-toggle-all {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  height: 22px;
-  padding: 0 7px;
-  font-size: 13px;
-  font-weight: 800;
-  border: 1px solid #cbd5e1;
-  border-radius: 3px;
-  background: #ffffff;
-  color: #1e293b;
-  flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  height: 22px; padding: 0 7px; font-size: 13px; font-weight: 800;
+  border: 1px solid #cbd5e1; border-radius: 3px; background: #ffffff; color: #1e293b; flex-shrink: 0;
 }
-.dash-toggle-all:hover {
-  background: #e2e8f0;
-  border-color: #94a3b8;
-}
-.dash-box.alert-box.has-alert .dash-hd {
-  background: #fef2f2;
-  border-bottom-color: #fecaca;
-  color: #991b1b;
-}
-.dash-hd-left {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  min-width: 0;
-}
+.dash-toggle-all:hover { background: #e2e8f0; border-color: #94a3b8; }
+.dash-box.alert-box.has-alert .dash-hd { background: #fef2f2; border-bottom-color: #fecaca; color: #991b1b; }
+.dash-hd-left { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .dash-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 19px;
-  height: 19px;
-  border-radius: 3px;
-  background: #2563eb;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 800;
-  flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 19px; height: 19px; border-radius: 3px; background: #2563eb;
+  color: #ffffff; font-size: 14px; font-weight: 800; flex-shrink: 0;
 }
-.dash-box.alert-box .dash-num {
-  background: #64748b;
-}
-.dash-box.alert-box.has-alert .dash-num {
-  background: #dc2626;
-}
-.dash-alert-badge {
-  display: inline-block;
-  padding: 1px 6px;
-  border-radius: 3px;
-  font-size: 14px;
-  font-weight: 800;
-  background: #dc2626;
-  color: #ffffff;
-  flex-shrink: 0;
-}
-.dash-ok-badge {
-  display: inline-block;
-  padding: 1px 6px;
-  border-radius: 3px;
-  font-size: 14px;
-  font-weight: 700;
-  background: #dcfce7;
-  color: #15803d;
-  flex-shrink: 0;
-}
-.dash-hd-sub {
-  font-size: 14.5px;
-  font-weight: 600;
-  color: #475569;
-  flex-shrink: 0;
-}
-.dash-list {
-  padding: 4px 6px;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 3px 4px;
-}
+.dash-box.alert-box .dash-num { background: #64748b; }
+.dash-box.alert-box.has-alert .dash-num { background: #dc2626; }
+.dash-alert-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 14px; font-weight: 800; background: #dc2626; color: #ffffff; flex-shrink: 0; }
+.dash-ok-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 14px; font-weight: 700; background: #dcfce7; color: #15803d; flex-shrink: 0; }
+.dash-hd-sub { font-size: 14.5px; font-weight: 600; color: #475569; flex-shrink: 0; }
+.dash-list { padding: 4px 6px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px 4px; }
 @media (max-width: 1200px) {
   .dash-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .dash-item {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 6px;
-  border-radius: 3px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  font-size: 14.5px;
-  line-height: 20px;
-  cursor: pointer;
-  min-width: 0;
+  display: flex; align-items: center; gap: 4px; padding: 3px 6px; border-radius: 3px;
+  background: #f8fafc; border: 1px solid #e2e8f0; font-size: 14.5px; line-height: 20px; cursor: pointer; min-width: 0;
 }
-.dash-item:hover {
-  background: #eff6ff;
-  border-color: #93c5fd;
-}
-.dash-box.alert-box.has-alert .dash-item:hover {
-  background: #fef2f2;
-  border-color: #fca5a5;
-}
+.dash-item:hover { background: #eff6ff; border-color: #93c5fd; }
+.dash-box.alert-box.has-alert .dash-item:hover { background: #fef2f2; border-color: #fca5a5; }
 td.pos.cov-f { background-color: #86efac !important; color: #14532d !important; }
 td.pos.cov-p { background-color: #fde047 !important; color: #713f12 !important; }
 td.pos.cov-none { background-color: #fecaca !important; color: #991b1b !important; }
-.d-tag {
-  display: inline-block;
-  padding: 0 4px;
-  border-radius: 2px;
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 18px;
-  flex-shrink: 0;
-}
+.d-tag { display: inline-block; padding: 0 4px; border-radius: 2px; font-size: 13px; font-weight: 800; line-height: 18px; flex-shrink: 0; }
 .d-dom { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
 .d-ov  { background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; }
 .d-a   { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
 .d-rec { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-.d-pn {
-  font-weight: 800;
-  color: #0f172a;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  min-width: 0;
-}
-.d-qty {
-  font-weight: 800;
-  color: #1d4ed8;
-  font-variant-numeric: tabular-nums;
-  flex-shrink: 0;
-  margin-left: auto;
-}
-.d-qty.neg {
-  color: #b91c1c;
-  background: #fee2e2;
-  padding: 0 5px;
-  border-radius: 2px;
-}
-.dash-empty {
-  grid-column: 1 / -1;
-  padding: 5px;
-  text-align: center;
-  color: #64748b;
-  font-size: 15px;
-}
+.d-pn { font-weight: 800; color: #0f172a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.d-qty { font-weight: 800; color: #1d4ed8; font-variant-numeric: tabular-nums; flex-shrink: 0; margin-left: auto; }
+.d-qty.neg { color: #b91c1c; background: #fee2e2; padding: 0 5px; border-radius: 2px; }
+.dash-empty { grid-column: 1 / -1; padding: 5px; text-align: center; color: #64748b; font-size: 15px; }
 
 header .tabs { display: flex; gap: 4px; align-items: flex-end; margin-left: 6px; }
-.tab {
-  height: 30px; padding: 0 14px; border: 1px solid #cbd5e1; border-bottom: none;
-  border-radius: 6px 6px 0 0; background: #f1f5f9; color: #475569; font-size: 16px; font-weight: 700;
-}
+.tab { height: 30px; padding: 0 14px; border: 1px solid #cbd5e1; border-bottom: none; border-radius: 6px 6px 0 0; background: #f1f5f9; color: #475569; font-size: 16px; font-weight: 700; }
 .tab:hover { background: #e2e8f0; }
 .tab.on { background: #2563eb; border-color: #2563eb; color: #fff; }
 .sum-view { display: none; flex: 1; overflow: hidden; background: var(--surface); padding: 10px 12px 10px; }
@@ -308,7 +179,6 @@ header .tabs { display: flex; gap: 4px; align-items: flex-end; margin-left: 6px;
 .app.tab-sum .sum-view { display: flex; flex-direction: column; }
 .sum-hd { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
 .sum-hd b { font-size: 17px; font-weight: 800; }
-.sum-hd span { color: var(--txt-sub); font-size: 15px; }
 .sum-chk-wrap { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; font-weight: 800; font-size: 16.5px; color: #0f172a; user-select: none; padding: 0 2px; }
 .sum-chk-wrap input[type="checkbox"].sum-m-chk { width: 18px; height: 18px; margin: 0; cursor: pointer; accent-color: var(--primary); flex-shrink: 0; }
 .sum-btn { height: 28px; padding: 0 10px; font-size: 15px; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff; cursor: pointer; }
@@ -316,24 +186,12 @@ header .tabs { display: flex; gap: 4px; align-items: flex-end; margin-left: 6px;
 
 .sum-body { display: flex; gap: 10px; flex: 1; min-height: 0; align-items: stretch; }
 .sum-tbl-wrap { flex: 0 1 auto; max-width: calc(100% - 340px); min-width: fit-content; overflow: auto; }
-.sum-charts-col {
-  flex: 1; min-width: 320px; display: flex; flex-direction: column; gap: 8px;
-  height: 100%; min-height: 0; overflow: hidden;
-}
-.sum-chart-card {
-  border: 1px solid var(--grid); border-radius: 6px; background: #ffffff;
-  overflow: hidden; display: flex; flex-direction: column; flex: 1 1 0; min-height: 0;
-}
-.sum-chart-hd {
-  padding: 6px 12px; background: var(--hd-bg); border-bottom: 1px solid var(--grid);
-  font-size: 15px; font-weight: 800; color: var(--txt); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
-}
+.sum-charts-col { flex: 1; min-width: 320px; display: flex; flex-direction: column; gap: 8px; height: 100%; min-height: 0; overflow: hidden; }
+.sum-chart-card { border: 1px solid var(--grid); border-radius: 6px; background: #ffffff; overflow: hidden; display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; }
+.sum-chart-hd { padding: 6px 12px; background: var(--hd-bg); border-bottom: 1px solid var(--grid); font-size: 15px; font-weight: 800; color: var(--txt); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
 .sum-chart-sub { font-size: 13px; font-weight: 700; color: #2563eb; }
 .sum-chart-list { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 12px; background: #ffffff; }
-.sum-chart-row {
-  display: grid; grid-template-columns: 120px 1fr 58px; align-items: center; gap: 8px;
-  padding: 4px 2px; border-bottom: 1px dashed #e2e8f0; font-size: 14.5px; cursor: pointer;
-}
+.sum-chart-row { display: grid; grid-template-columns: 120px 1fr 58px; align-items: center; gap: 8px; padding: 4px 2px; border-bottom: 1px dashed #e2e8f0; font-size: 14.5px; cursor: pointer; }
 .sum-chart-row.cmp-row { grid-template-columns: 120px 1fr 86px; }
 .sum-chart-row:hover { background: #eff6ff; }
 .sum-chart-lbl { font-weight: 800; color: #0f172a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; }
@@ -371,51 +229,23 @@ header .tabs { display: flex; gap: 4px; align-items: flex-end; margin-left: 6px;
 .sum-tbl td.zero { color: #cbd5e1; font-weight: 400; }
 .sum-tbl td.hidden-m { color: #cbd5e1; font-weight: 400; }
 
-.wrap {
-  flex: 1; overflow: auto; position: relative;
-  background: var(--surface);
-}
-table {
-  border-collapse: separate;
-  border-spacing: 0;
-  min-width: 100%;
-}
+.wrap { flex: 1; overflow: auto; position: relative; background: var(--surface); }
+table { border-collapse: separate; border-spacing: 0; min-width: 100%; }
 th, td {
-  padding: 0 6px;
-  border-right: 1px solid var(--grid);
-  border-bottom: 1px solid var(--grid);
-  white-space: nowrap;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-  line-height: 25px;
-  height: 26px;
+  padding: 0 6px; border-right: 1px solid var(--grid); border-bottom: 1px solid var(--grid);
+  white-space: nowrap; text-align: center; font-variant-numeric: tabular-nums; line-height: 25px; height: 26px;
 }
-
-tr.v-spacer td {
-  padding: 0 !important;
-  border: none !important;
-  background: transparent !important;
-  line-height: 0;
-}
+tr.v-spacer td { padding: 0 !important; border: none !important; background: transparent !important; line-height: 0; }
 
 thead tr:first-child th {
-  position: sticky; top: 0; z-index: 3;
-  background: var(--hd-bg); color: var(--txt);
-  font-weight: 700; font-size: 15px;
-  padding: 0 5px; min-width: 50px;
-  height: 26px; line-height: 25px;
+  position: sticky; top: 0; z-index: 3; background: var(--hd-bg); color: var(--txt);
+  font-weight: 700; font-size: 15px; padding: 0 5px; min-width: 50px; height: 26px; line-height: 25px;
 }
 thead tr:nth-child(2) th {
-  position: sticky; top: 26px; z-index: 3;
-  background: var(--hd-bg); color: #4b5563;
-  font-weight: 700; font-size: 14.5px;
-  padding: 0 5px;
-  border-bottom: 2px solid var(--grid-dark);
-  height: 24px; line-height: 23px;
+  position: sticky; top: 26px; z-index: 3; background: var(--hd-bg); color: #4b5563;
+  font-weight: 700; font-size: 14.5px; padding: 0 5px; border-bottom: 2px solid var(--grid-dark); height: 24px; line-height: 23px;
 }
-thead tr:first-child th[rowspan="2"] {
-  border-bottom: 2px solid var(--grid-dark);
-}
+thead tr:first-child th[rowspan="2"] { border-bottom: 2px solid var(--grid-dark); }
 th.sat { color: #2563eb !important; }
 th.sun { color: #e11d48 !important; }
 td.t, th.t { text-align: left; padding: 0 9px; }
@@ -424,56 +254,26 @@ td.t, th.t { text-align: left; padding: 0 9px; }
 thead th.fz { z-index: 5 !important; background: var(--hd-bg); }
 .fz-end { border-right: 3px double var(--grid-dark) !important; }
 
-td.cust-merged-top {
-  vertical-align: top;
-  padding-top: 2px;
-  background: #ffffff !important;
-  color: #1e3a8a;
-  font-weight: 700;
-}
-td.cust-merged-mid {
-  border-bottom-color: transparent !important;
-  background: #ffffff !important;
-  color: transparent !important;
-}
-td.cust-merged-bot {
-  background: #ffffff !important;
-  color: transparent !important;
-}
-tr.first td.cust-merged-mid,
-tr.first td.cust-merged-bot {
-  border-top: 2px solid var(--grid-dark);
+.gubun-hd-sel {
+  height: 22px; font-size: 13.5px; font-weight: 700; padding: 0 4px;
+  min-width: 120px; max-width: 170px; background: #ffffff; color: #1f2937;
+  border: 1px solid #94a3b8; border-radius: 3px;
 }
 
+td.cust-merged-top { vertical-align: top; padding-top: 2px; background: #ffffff !important; color: #1e3a8a; font-weight: 700; }
+td.cust-merged-mid { border-bottom-color: transparent !important; background: #ffffff !important; color: transparent !important; }
+td.cust-merged-bot { background: #ffffff !important; color: transparent !important; }
+tr.first td.cust-merged-mid, tr.first td.cust-merged-bot { border-top: 2px solid var(--grid-dark); }
+
 tr.first td { border-top: 2px solid var(--grid-dark); }
-td.cust {
-  color: #1e3a8a;
-  font-weight: 700;
-  white-space: normal;
-  word-break: keep-all;
-  overflow-wrap: break-word;
-  line-height: 18px;
-  height: auto;
-}
+td.cust { color: #1e3a8a; font-weight: 700; white-space: normal; word-break: keep-all; overflow-wrap: break-word; line-height: 18px; height: auto; }
 td.pn { color: #111827; font-weight: 700; cursor: pointer; }
 td.pn:hover { background-color: #eff6ff !important; color: #1d4ed8; text-decoration: underline; }
 td.nm { color: #1f2937; font-weight: 500; }
 td.rep { color: #374151; font-weight: 400; }
 
-td.cat {
-  text-align: left;
-  padding: 0 9px;
-  min-width: 145px;
-  background: #ffffff !important;
-  color: #1f2937;
-  font-weight: 500;
-}
-tr.c-bal td.cat {
-  text-align: center;
-  background: #fef9c3 !important;
-  color: #b91c1c !important;
-  font-weight: 800;
-}
+td.cat { text-align: left; padding: 0 9px; min-width: 145px; background: #ffffff !important; color: #1f2937; font-weight: 500; }
+tr.c-bal td.cat { text-align: center; background: #fef9c3 !important; color: #b91c1c !important; font-weight: 800; }
 
 th.today { background: var(--today-hd) !important; color: #1f2937; }
 th.week  { background: var(--week-hd) !important; color: #1f2937; }
@@ -491,51 +291,25 @@ td.z { color: #6b7280; font-weight: 400; }
 .c-wait  { --cell-bg: #dcfce7; --cell-txt: #14532d; }
 .c-ship  { --cell-bg: #a7f3d0; --cell-txt: #064e3b; }
 
-td.pos {
-  background-color: var(--cell-bg, #f1f5f9) !important;
-  color: var(--cell-txt, #111827) !important;
-  font-weight: 700;
-}
+td.pos { background-color: var(--cell-bg, #f1f5f9) !important; color: var(--cell-txt, #111827) !important; font-weight: 700; }
 
 tr.is-bulk td.today.pos, tr.is-bulk td.today.n,
 tr.is-erp td.today.pos, tr.is-erp td.today.n,
 tr.is-outwip td.today.pos, tr.is-outwip td.today.n,
-tr.is-outplan td:not(.fz).pos, tr.is-outplan td:not(.fz).n {
-  cursor: pointer;
-}
+tr.is-outplan td:not(.fz).pos, tr.is-outplan td:not(.fz).n { cursor: pointer; }
 tr.is-bulk td.today.pos:hover, tr.is-bulk td.today.n:hover,
 tr.is-erp td.today.pos:hover, tr.is-erp td.today.n:hover,
 tr.is-outwip td.today.pos:hover, tr.is-outwip td.today.n:hover,
-tr.is-outplan td:not(.fz).pos:hover, tr.is-outplan td:not(.fz).n:hover {
-  outline: 2px solid #2563eb;
-  outline-offset: -2px;
-}
+tr.is-outplan td:not(.fz).pos:hover, tr.is-outplan td:not(.fz).n:hover { outline: 2px solid #2563eb; outline-offset: -2px; }
 
-tr.c-bal td:not(.fz) {
-  background-color: #86efac !important;
-  color: #064e3b !important;
-  font-weight: 700;
-  border-top: 1px solid #475569;
-}
-tr.c-bal td.n {
-  background-color: #fef9c3 !important;
-  color: #b91c1c !important;
-  font-weight: 800;
-}
-
-td.n {
-  background-color: #fee2e2 !important;
-  color: #b91c1c !important;
-  font-weight: 800;
-}
+tr.c-bal td:not(.fz) { background-color: #86efac !important; color: #064e3b !important; font-weight: 700; border-top: 1px solid #475569; }
+tr.c-bal td.n { background-color: #fef9c3 !important; color: #b91c1c !important; font-weight: 800; }
+td.n { background-color: #fee2e2 !important; color: #b91c1c !important; font-weight: 800; }
 
 .erp-pop {
-  position: fixed; left: 0; top: 0; z-index: 10000; display: none;
-  min-width: 340px; max-width: 500px;
-  background: #ffffff; color: #0f172a;
-  border: 1px solid #94a3b8; border-top: 3px solid #7c3aed; border-radius: 6px;
-  padding: 9px 12px 11px; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.24);
-  font-size: 16px; line-height: 1.45;
+  position: fixed; left: 0; top: 0; z-index: 10000; display: none; min-width: 340px; max-width: 500px;
+  background: #ffffff; color: #0f172a; border: 1px solid #94a3b8; border-top: 3px solid #7c3aed; border-radius: 6px;
+  padding: 9px 12px 11px; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.24); font-size: 16px; line-height: 1.45;
 }
 .erp-pop.bulk-wait { border-top-color: #16a34a; }
 .erp-pop.bulk-clean { border-top-color: #0891b2; }
@@ -572,63 +346,28 @@ td.n {
 .erp-btn.wait-pri { background: #16a34a; color: #fff; border-color: #16a34a; }
 .erp-btn.wait-pri:hover { background: #15803d; }
 .erp-copied { font-size: 15px; font-weight: 700; }
-.erp-pop-note { margin-top: 6px; font-size: 14px; color: #64748b; }
+.erp-pop-note { display: none; }
 
 .pn-tip {
-  position: fixed;
-  left: 0; top: 0;
-  z-index: 9999;
-  pointer-events: none;
-  display: none;
-  min-width: 280px;
-  max-width: 420px;
-  background: #ffffff;
-  color: #0f172a;
-  border: 1px solid #94a3b8;
-  border-top: 3px solid #2563eb;
-  border-radius: 6px;
-  padding: 9px 12px;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
-  font-size: 16px;
-  line-height: 1.45;
+  position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; display: none;
+  min-width: 280px; max-width: 420px; background: #ffffff; color: #0f172a;
+  border: 1px solid #94a3b8; border-top: 3px solid #2563eb; border-radius: 6px;
+  padding: 9px 12px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18); font-size: 16px; line-height: 1.45;
 }
 .pn-tip.bulk-wait { border-top-color: #16a34a; }
 .pn-tip.bulk-clean { border-top-color: #0891b2; }
 .pn-tip.wip-tip { border-top-color: #7c3aed; }
 .pn-tip.outplan-tip { border-top-color: #7c3aed; }
-.pn-tip-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding-bottom: 6px;
-  margin-bottom: 7px;
-  border-bottom: 1px solid #e2e8f0;
-}
+.pn-tip-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 6px; margin-bottom: 7px; border-bottom: 1px solid #e2e8f0; }
 .pn-tip-code { font-weight: 800; color: #1d4ed8; font-size: 16.5px; }
 .pn-tip.bulk-wait .pn-tip-code { color: #15803d; }
 .pn-tip.bulk-clean .pn-tip-code { color: #0e7490; }
 .pn-tip.wip-tip .pn-tip-code { color: #6d28d9; }
 .pn-tip.outplan-tip .pn-tip-code { color: #6d28d9; }
-.pn-tip-sub {
-  font-size: 15px;
-  color: #475569;
-  margin-bottom: 7px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.pn-tip-src {
-  font-size: 14px; font-weight: 700; color: #15803d;
-  background: #f0fdf4; border: 1px solid #bbf7d0;
-  padding: 1px 6px; border-radius: 3px;
-  flex-shrink: 0;
-}
+.pn-tip-sub { font-size: 15px; color: #475569; margin-bottom: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pn-tip-src { font-size: 14px; font-weight: 700; color: #15803d; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 1px 6px; border-radius: 3px; flex-shrink: 0; }
 .pn-tip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.pn-tip-box {
-  background: #f8fafc; border: 1px solid #e2e8f0;
-  border-radius: 4px; padding: 6px 8px;
-}
+.pn-tip-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 6px 8px; }
 .pn-tip-lbl { display: block; font-size: 14.5px; font-weight: 700; color: #64748b; margin-bottom: 2px; }
 .pn-tip-val { display: block; font-size: 17px; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; }
 .pn-tip-val.kf { color: #1d4ed8; }
@@ -687,9 +426,6 @@ td.n {
 
   <div class="toolbar-sub">
     <div class="legend" id="legend">
-      <select id="gubunFilter" title="구분 항목별 필터" style="min-width:165px">
-        <option value="">구분: 전체</option>
-      </select>
       <button id="today" title="오늘 날짜 열로 이동" style="display:none">오늘로 이동</button>
       <button id="refresh" class="primary">새로고침</button>
       <button id="resetFilter" title="필터 초기화 및 기본 화면으로 이동">필터 초기화</button>
@@ -700,14 +436,13 @@ td.n {
     <div class="meta">
       <span id="meta" style="display:contents"></span>
       <span id="live" class="live"></span>
+      <span id="presenceBadge" class="presence-badge" title="현재 접속 중인 인원 수">👥 1명</span>
       <span id="progress" style="color:var(--primary);font-weight:700"></span>
     </div>
   </div>
 
   <div class="cust-bar" id="custBar"></div>
-
   <div class="dash-bar" id="dashBar" style="display:none"></div>
-
   <div class="wrap" id="wrap"><div class="msg">불러오는 중…</div></div>
   <div class="sum-view" id="sumView"></div>
 </div>
@@ -728,7 +463,7 @@ td.n {
 </div>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbwhQ8QmIqiuNUr4l8QbcT1oZRE5tta0UmDc4FpHUKucDAeH7mP6ZLjxDQ3YqNUNsWLfEA/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbyOteLvorBK8CEqC3rXgLQERTOvtkv6Xjdy1P6zmtxJlYh-kmIolkoSU0kp4dILDQgFzg/exec';
 const DEFAULT_SHEET = '공정현황_백엔드_AI';
 let MEMKEY = '';
 function KEYQ() { return encodeURIComponent(MEMKEY); }
@@ -751,9 +486,34 @@ const BULK_LABEL_MAP = {
 };
 
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&','<':'<','>':'>','"':'"'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let lastSync = null;
 const fmtT = d => d ? String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + ':' + String(d.getSeconds()).padStart(2,'0') : '';
+
+const SESSION_ID = 's_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+let presenceCount = 1;
+let presenceUpdatedAt = null;
+function setPresenceCount(cnt) {
+  const n = Math.max(1, Number(cnt) || 1);
+  presenceCount = n;
+  presenceUpdatedAt = new Date();
+  const el = $('presenceBadge');
+  if (!el) return;
+  el.textContent = '👥 ' + n.toLocaleString() + '명';
+  el.title = '현재 접속 인원: ' + n.toLocaleString() + '명 (갱신 ' + fmtT(presenceUpdatedAt) + ')';
+}
+async function sendPresence() {
+  if (!MEMKEY) return;
+  try {
+    const res = await fetch(API_URL + '?k=' + KEYQ() + '&action=presence&sid=' + encodeURIComponent(SESSION_ID) + '&_=' + Date.now());
+    const d = await res.json();
+    if (d && d.status === 'success' && typeof d.count === 'number') {
+      setPresenceCount(d.count);
+      return;
+    }
+  } catch (e) {}
+  setPresenceCount(presenceCount || 1);
+}
 
 const state = {
   sheet: DEFAULT_SHEET,
@@ -801,6 +561,7 @@ const state = {
   exactPnFilter: '',
   catFilter: '',
   gubunFilter: '',
+  gubunOptions: [],
   custFilter: '',
   dashAllCollapsed: false,
   token: 0,
@@ -826,13 +587,67 @@ function normPn(s) {
   return String(s || '').replace(/\s+/g, '').replace(/[\u2010-\u2015\u2212]/g, '-');
 }
 
+const WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
+
+function parseDateHeaderInfo(h) {
+  if (h instanceof Date && !isNaN(h.getTime())) {
+    const kst = new Date(h.getTime() + 9 * 3600 * 1000);
+    const y = kst.getUTCFullYear();
+    const m = kst.getUTCMonth() + 1;
+    const d = kst.getUTCDate();
+    const w = WEEKDAYS_KO[kst.getUTCDay()];
+    return {
+      iso: y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'),
+      ym: y + '.' + String(m).padStart(2, '0'),
+      md: m + '. ' + d,
+      key: m + '/' + d,
+      wk: w
+    };
+  }
+  const s = String(h ?? '').trim();
+  const dm = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:\((.)\))?/);
+  if (dm) {
+    const y = parseInt(dm[1], 10);
+    const m = parseInt(dm[2], 10);
+    const d = parseInt(dm[3], 10);
+    let wk = dm[4] || '';
+    if (!wk) {
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      if (!isNaN(dt.getTime())) wk = WEEKDAYS_KO[dt.getUTCDay()];
+    }
+    return {
+      iso: y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'),
+      ym: y + '.' + String(m).padStart(2, '0'),
+      md: m + '. ' + d,
+      key: m + '/' + d,
+      wk
+    };
+  }
+  const m1 = s.match(/^(\d{1,2})\s*[./-]\s*(\d{1,2})(?:\((.)\))?/);
+  if (m1) {
+    const nowKst = new Date(Date.now() + 9 * 3600 * 1000);
+    const y = nowKst.getUTCFullYear();
+    const m = parseInt(m1[1], 10);
+    const d = parseInt(m1[2], 10);
+    let wk = m1[3] || '';
+    if (!wk) {
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      if (!isNaN(dt.getTime())) wk = WEEKDAYS_KO[dt.getUTCDay()];
+    }
+    return {
+      iso: y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'),
+      ym: y + '.' + String(m).padStart(2, '0'),
+      md: m + '. ' + d,
+      key: m + '/' + d,
+      wk
+    };
+  }
+  return null;
+}
+
 function parseDateKeyFromHeader(h) {
-  const s = String(h || '').trim();
-  const dm = s.match(/^\d{4}-(\d{2})-(\d{2})/);
-  if (dm) return parseInt(dm[1], 10) + '/' + parseInt(dm[2], 10);
-  const m1 = s.match(/^(\d{1,2})[./-](\d{1,2})/);
-  if (m1) return parseInt(m1[1], 10) + '/' + parseInt(m1[2], 10);
-  return '';
+  const info = parseDateHeaderInfo(h);
+  return info ? info.key : '';
 }
 
 function calcFzWidths(indexed, head, cols, freeze, custIdx, pnIdx, gi) {
@@ -860,7 +675,8 @@ function calcFzWidths(indexed, head, cols, freeze, custIdx, pnIdx, gi) {
         if (w > maxW) maxW = w;
       }
     }
-    widths.push(Math.ceil(maxW) + 22 + (k === freeze - 1 ? 3 : 0));
+    const extra = (c === gi) ? 140 : 22;
+    widths.push(Math.max(c === gi ? 165 : 0, Math.ceil(maxW) + extra) + (k === freeze - 1 ? 3 : 0));
   }
   return widths;
 }
@@ -1033,9 +849,7 @@ function getOutWipMatch(item) {
 }
 
 function getOutPlanMatch(item, dateKey) {
-  if (!item) return null;
-  if (!state.outPlanMap) return null;
-
+  if (!item || !state.outPlanMap) return null;
   const key = normPn(item.pn).toUpperCase();
   if (!key || !dateKey) return [];
 
@@ -1064,6 +878,41 @@ function getOutPlanMatch(item, dateKey) {
   return Object.keys(merged)
     .map(v => [v, merged[v]])
     .sort((a, b) => b[1] - a[1]);
+}
+
+function getOutPlanAllDates(item) {
+  if (!item || !state.outPlanMap) return [];
+  const key = normPn(item.pn).toUpperCase();
+  if (!key) return [];
+  const mergedDates = {};
+  const addObj = dObj => {
+    if (!dObj) return;
+    Object.keys(dObj).forEach(dk => {
+      const vObj = dObj[dk];
+      let sum = 0;
+      Object.keys(vObj).forEach(v => { sum += Number(vObj[v]) || 0; });
+      if (sum > 0) mergedDates[dk] = (mergedDates[dk] || 0) + sum;
+    });
+  };
+  if (state.outPlanMap[key]) {
+    addObj(state.outPlanMap[key]);
+  } else if (key.length >= 7) {
+    const l3 = key.slice(0, 3);
+    const r4 = key.slice(-4);
+    Object.keys(state.outPlanMap).forEach(k => {
+      if (k.indexOf(l3) !== -1 && k.indexOf(r4) !== -1) {
+        addObj(state.outPlanMap[k]);
+      }
+    });
+  }
+  return Object.keys(mergedDates).sort((a, b) => {
+    const pa = a.split('/').map(Number);
+    const pb = b.split('/').map(Number);
+    if (pa.length === 2 && pb.length === 2 && !isNaN(pa[0]) && !isNaN(pb[0])) {
+      return (pa[0] - pb[0]) || (pa[1] - pb[1]);
+    }
+    return a.localeCompare(b);
+  }).map(dk => [dk, mergedDates[dk]]);
 }
 
 function getPartMatch(pn) {
@@ -1185,8 +1034,8 @@ function getBulkCleanDates(item) {
 }
 
 function todayStr() {
-  const d = new Date();
-  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const kst = new Date(Date.now() + 9 * 3600 * 1000);
+  return kst.getUTCFullYear() + '-' + String(kst.getUTCMonth() + 1).padStart(2, '0') + '-' + String(kst.getUTCDate()).padStart(2, '0');
 }
 
 async function fetchMetaInfoBg(force, skipPart) {
@@ -1288,15 +1137,16 @@ async function fetchOutWipBg(force) {
 function trimDateCols(values) {
   if (!values || !values.length) return values;
   const head = values[0];
-  const n = new Date();
+  const n = new Date(Date.now() + 9 * 3600 * 1000);
   const p2 = x => (x < 10 ? '0' : '') + x;
-  const a = new Date(n.getFullYear(), n.getMonth() - 1, 1), b = new Date(n.getFullYear(), n.getMonth() + 2, 0);
-  const lo = a.getFullYear() + '-' + p2(a.getMonth() + 1) + '-01';
-  const hi = b.getFullYear() + '-' + p2(b.getMonth() + 1) + '-' + p2(b.getDate());
+  const a = new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth() - 1, 1));
+  const b = new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth() + 2, 0));
+  const lo = a.getUTCFullYear() + '-' + p2(a.getUTCMonth() + 1) + '-01';
+  const hi = b.getUTCFullYear() + '-' + p2(b.getUTCMonth() + 1) + '-' + p2(b.getUTCDate());
   const keep = [];
   for (let i = 0; i < head.length; i++) {
-    const m = /^(\d{4}-\d{2}-\d{2})/.exec(String(head[i] ?? ''));
-    if (!m || (m[1] >= lo && m[1] <= hi)) keep.push(i);
+    const info = parseDateHeaderInfo(head[i]);
+    if (!info || (info.iso >= lo && info.iso <= hi)) keep.push(i);
   }
   if (keep.length === head.length) return values;
   return values.map(r => keep.map(i => r[i] ?? ''));
@@ -1422,6 +1272,7 @@ function buildIndex(values) {
   for (let i = 1; i < values.length; i++) {
     const r = values[i];
     const pnStr = String(r[pnIdx] ?? '').trim();
+    if (!pnStr) continue;
     if (/^(도면번호|품번|PARTNO)$/i.test(pnStr.replace(/\s+/g, ''))) continue;
     const nmStr = String(r[pnIdx + 1] ?? '').trim();
     let custStr = custIdx >= 0 ? String(r[custIdx] ?? '').trim() : '';
@@ -1528,8 +1379,6 @@ function refreshDashByCust() {
 }
 
 function populateGubunOptions(indexed) {
-  const sel = $('gubunFilter');
-  if (!sel) return;
   const seen = new Set();
   const list = [];
   (indexed || []).forEach(it => {
@@ -1539,13 +1388,16 @@ function populateGubunOptions(indexed) {
       list.push(g);
     }
   });
-  const cur = state.gubunFilter;
-  sel.innerHTML = '<option value="">구분: 전체</option>' +
-    list.map(g => '<option value="' + esc(g) + '">' + esc(g) + '</option>').join('');
-  if (cur && !seen.has(cur)) {
+  if (state.gubunFilter && !seen.has(state.gubunFilter)) {
     state.gubunFilter = '';
   }
-  sel.value = state.gubunFilter;
+  state.gubunOptions = list;
+  const sel = $('gubunHdSelect');
+  if (sel) {
+    sel.innerHTML = '<option value="">구분: 전체</option>' +
+      list.map(g => '<option value="' + esc(g) + '">' + esc(g) + '</option>').join('');
+    sel.value = state.gubunFilter;
+  }
 }
 
 function dataSig(d) {
@@ -1588,7 +1440,7 @@ async function load(sheet, force, silent, retryCount, soft) {
       const s = Math.round((Date.now() - t0) / 1000);
       el.textContent = s;
       const hint = $('slowHint');
-      if (hint && s >= 8) hint.textContent = '서버 캐시가 없어 시트를 직접 읽는 중입니다. Apps Script에서 warmCache를 1회 실행하고 1분 트리거가 켜져 있는지 확인하세요.';
+      if (hint && s >= 8) hint.textContent = '서버 캐시가 없어 시트를 직접 읽는 중입니다.';
     }, 300);
   } else {
     $('progress').textContent = '동기화 중…';
@@ -1731,6 +1583,8 @@ function parseMarketGrade(gubun) {
 }
 
 function fmtShortDate(h) {
+  const info = parseDateHeaderInfo(h);
+  if (info) return info.key.replace('/', '.');
   const dm = String(h || '').match(/^\d{4}-(\d{2})-(\d{2})/);
   return dm ? (parseInt(dm[1], 10) + '.' + parseInt(dm[2], 10)) : String(h || '');
 }
@@ -1897,8 +1751,8 @@ function updateDashPanels(indexed, head, gi, todayCol) {
 }
 
 function parseYmFromHeader(h) {
-  const m = String(h || '').trim().match(/^(\d{4}-\d{2})-\d{2}/);
-  return m ? m[1] : '';
+  const info = parseDateHeaderInfo(h);
+  return info ? info.ym : '';
 }
 
 function computeDeliveryCov() {
@@ -2233,7 +2087,6 @@ function applyFilter(resetScroll) {
   const terms = state.q.split(',').map(t => t.trim().toLowerCase()).filter(Boolean);
   const hasCat = !!state.catFilter;
   const hasGubun = !!state.gubunFilter;
-  const hasCust = !!state.custFilter;
 
   const rows = d.indexed.filter(item => {
     if (exactPn) {
@@ -2245,7 +2098,7 @@ function applyFilter(resetScroll) {
     }
     if (hasCat && item.cat !== state.catFilter) return false;
     if (hasGubun && item.gubun !== state.gubunFilter) return false;
-    if (hasCust && item.cust !== state.custFilter) return false;
+    if (state.custFilter && item.cust !== state.custFilter) return false;
     if (!terms.length) return true;
     return terms.some(t => item.q.includes(t));
   });
@@ -2273,7 +2126,7 @@ function resetFilters() {
   state.custFilter = '';
   const qEl = $('q');
   if (qEl) qEl.value = '';
-  const gfEl = $('gubunFilter');
+  const gfEl = $('gubunHdSelect');
   if (gfEl) gfEl.value = '';
   populateCustBar(state.cache[state.sheet] && state.cache[state.sheet].indexed);
   refreshDashByCust();
@@ -2318,17 +2171,23 @@ function renderTable() {
   }
 
   const td = todayStr();
-  const todayCol = head.findIndex(h => String(h).startsWith(td));
+  const todayCol = head.findIndex(h => {
+    const info = parseDateHeaderInfo(h);
+    return info ? info.iso === td : String(h).startsWith(td);
+  });
   if ($('today')) $('today').style.display = todayCol >= 0 ? '' : 'none';
 
   updateDashPanels(custIndexed(indexed), head, gi, todayCol);
 
   const weekEl = $('legendWeek');
   if (weekEl) {
-    weekEl.innerHTML = gi >= 0
-      ? '<span class="chip" style="background:#fefce8;cursor:default">금주 (+1주)</span>'
-      : '';
+    weekEl.innerHTML = '';
   }
+
+  const gubunSelectHtml = '<select id="gubunHdSelect" class="gubun-hd-sel" title="구분 항목별 필터">' +
+    '<option value="">구분: 전체</option>' +
+    (state.gubunOptions || []).map(g => '<option value="' + esc(g) + '"' + (state.gubunFilter === g ? ' selected' : '') + '>' + esc(g) + '</option>').join('') +
+    '</select>';
 
   let row1 = '<tr>';
   let row2 = '<tr>';
@@ -2338,17 +2197,18 @@ function renderTable() {
     const isToday = c >= 0 && c === todayCol;
     const isWeek = c >= 0 && todayCol >= 0 && c > todayCol && c <= todayCol + 7;
     const titleStr = c === -1 ? '고객사' : (String(head[c] || '').trim() || (c === custIdx ? '고객사' : ''));
-    const dm = c >= 0 ? String(head[c]).match(/^\d{4}-(\d{2})-(\d{2})\((.)\)/) : null;
-    const wk = dm ? (dm[3] === '토' ? ' sat' : dm[3] === '일' ? ' sun' : '') : '';
+    const dInfo = c >= 0 ? parseDateHeaderInfo(head[c]) : null;
+    const wk = dInfo && dInfo.wk ? (dInfo.wk === '토' ? ' sat' : dInfo.wk === '일' ? ' sun' : '') : '';
 
-    if (dm && !isFz) {
+    if (dInfo && !isFz) {
       const cls1 = [isToday ? 'today' : '', isWeek ? 'week' : ''].join(' ').trim();
       const cls2 = [isToday ? 'today' : '', isWeek ? 'week' : '', wk.trim()].join(' ').trim();
-      row1 += '<th' + (cls1 ? ' class="' + cls1 + '"' : '') + '>' + parseInt(dm[1], 10) + '. ' + parseInt(dm[2], 10) + '</th>';
-      row2 += '<th' + (cls2 ? ' class="' + cls2 + '"' : '') + '>' + dm[3] + '</th>';
+      row1 += '<th' + (cls1 ? ' class="' + cls1 + '"' : '') + '>' + esc(dInfo.md) + '</th>';
+      row2 += '<th' + (cls2 ? ' class="' + cls2 + '"' : '') + '>' + esc(dInfo.wk || '') + '</th>';
     } else {
       const cls = [isFz ? 'fz t' : '', isFzEnd ? 'fz-end' : '', isToday ? 'today' : '', isWeek ? 'week' : ''].join(' ').trim();
-      row1 += '<th rowspan="2"' + (cls ? ' class="' + cls + '"' : '') + (isFz ? ' data-fz="' + k + '"' : '') + '>' + esc(titleStr) + '</th>';
+      const inner = (c === gi) ? gubunSelectHtml : esc(titleStr);
+      row1 += '<th rowspan="2"' + (cls ? ' class="' + cls + '"' : '') + (isFz ? ' data-fz="' + k + '"' : '') + '>' + inner + '</th>';
     }
   });
   row1 += '</tr>';
@@ -2382,10 +2242,7 @@ function renderTable() {
 }
 
 const sumMonthChecks = {};
-
-function isMonthChecked(ym) {
-  return sumMonthChecks[ym] !== false;
-}
+function isMonthChecked(ym) { return sumMonthChecks[ym] !== false; }
 
 function buildMonthlySummary() {
   const d = state.cache[state.sheet];
@@ -2395,13 +2252,13 @@ function buildMonthlySummary() {
   const mset = {};
   let firstDate = '', lastDate = '';
   head.forEach((h, c) => {
-    const m = String(h || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (m) {
-      const ym = m[1] + '.' + m[2];
-      cols.push({ c, ym });
+    const info = parseDateHeaderInfo(h);
+    if (info) {
+      const ym = info.ym;
+      cols.push({ c, ym, info });
       mset[ym] = 1;
-      if (!firstDate) firstDate = m[1] + '-' + m[2] + '-' + m[3];
-      lastDate = m[1] + '-' + m[2] + '-' + m[3];
+      if (!firstDate) firstDate = info.iso;
+      lastDate = info.iso;
     }
   });
   const mkeys = Object.keys(mset).sort();
@@ -2422,8 +2279,8 @@ function buildMonthlySummary() {
         const v = parseCellNum(it.row[cols[k].c]);
         if (v > 0) {
           const ym = cols[k].ym;
-          const hm = String(head[cols[k].c]).match(/^(\d{4})-(\d{2})-(\d{2})/);
-          cur.det.push({ t: isPlan ? 'p' : 's', ym, sk: hm[1] + hm[2] + hm[3], lb: parseInt(hm[2], 10) + '/' + parseInt(hm[3], 10), g: isPlan ? String(it.gubun || '').replace(/납품\s*계획/, '').trim() : '', v });
+          const inf = cols[k].info;
+          cur.det.push({ t: isPlan ? 'p' : 's', ym, sk: inf.iso.replace(/-/g, ''), lb: inf.key, g: isPlan ? String(it.gubun || '').replace(/납품\s*계획/, '').trim() : '', v });
           if (isPlan) {
             cur.sum[ym] = (cur.sum[ym] || 0) + v;
             if (isMonthChecked(ym)) cur.total += v;
@@ -2466,16 +2323,9 @@ function renderSummary() {
   const monthProdRows = ymActive
     ? r.rows
         .filter(b => (b.sum[todayYm] || 0) > 0 || (b.ship[todayYm] || 0) > 0)
-        .map(b => ({
-          pn: b.pn,
-          nm: b.nm,
-          cust: String(b.cust || '').trim(),
-          plan: b.sum[todayYm] || 0,
-          ship: b.ship[todayYm] || 0
-        }))
+        .map(b => ({ pn: b.pn, nm: b.nm, cust: String(b.cust || '').trim(), plan: b.sum[todayYm] || 0, ship: b.ship[todayYm] || 0 }))
     : [];
 
-  // 차트 1: 제품별 납품진행률(%)
   const chart1Html = monthProdRows.length
     ? monthProdRows.map(x => {
         const rawPct = x.plan > 0 ? Math.round((x.ship / x.plan) * 100) : (x.ship > 0 ? 100 : 0);
@@ -2489,7 +2339,6 @@ function renderSummary() {
       }).join('')
     : '<div class="msg" style="padding:18px">TODAY 기준 월(' + esc(todayYm || '-') + ') 체크 시 표시됩니다.</div>';
 
-  // 차트 2: 제품별 납품 계획 vs 출하 수량 비교
   const maxQty = Math.max(1, ...monthProdRows.map(x => Math.max(x.plan, x.ship)));
   const chart2Html = monthProdRows.length
     ? monthProdRows.map(x => {
@@ -2506,7 +2355,6 @@ function renderSummary() {
       }).join('')
     : '<div class="msg" style="padding:18px">TODAY 기준 월(' + esc(todayYm || '-') + ') 체크 시 표시됩니다.</div>';
 
-  // 차트 3: 고객사별 납품진행률 요약 ('미지정' 제외)
   const custMap = {};
   monthProdRows.forEach(x => {
     if (!x.cust || x.cust === '미지정') return;
@@ -2562,18 +2410,9 @@ function renderSummary() {
   html += '</div>';
 
   html += '<div class="sum-charts-col">' +
-    '<div class="sum-chart-card">' +
-      '<div class="sum-chart-hd"><span>1. 제품별 납품진행률</span><span class="sum-chart-sub">' + esc(ymTitle) + '</span></div>' +
-      '<div class="sum-chart-list">' + chart1Html + '</div>' +
-    '</div>' +
-    '<div class="sum-chart-card">' +
-      '<div class="sum-chart-hd"><span>2. 제품별 출하 / 계획 비교</span><span class="sum-chart-sub">상:계획 · 하:출하</span></div>' +
-      '<div class="sum-chart-list">' + chart2Html + '</div>' +
-    '</div>' +
-    '<div class="sum-chart-card">' +
-      '<div class="sum-chart-hd"><span>3. 고객사별 납품진행률</span><span class="sum-chart-sub">' + esc(ymTitle) + '</span></div>' +
-      '<div class="sum-chart-list">' + chart3Html + '</div>' +
-    '</div>' +
+    '<div class="sum-chart-card"><div class="sum-chart-hd"><span>1. 제품별 납품진행률</span><span class="sum-chart-sub">' + esc(ymTitle) + '</span></div><div class="sum-chart-list">' + chart1Html + '</div></div>' +
+    '<div class="sum-chart-card"><div class="sum-chart-hd"><span>2. 제품별 출하 / 계획 비교</span><span class="sum-chart-sub">상:계획 · 하:출하</span></div><div class="sum-chart-list">' + chart2Html + '</div></div>' +
+    '<div class="sum-chart-card"><div class="sum-chart-hd"><span>3. 고객사별 납품진행률</span><span class="sum-chart-sub">' + esc(ymTitle) + '</span></div><div class="sum-chart-list">' + chart3Html + '</div></div>' +
   '</div></div>';
 
   box.innerHTML = html;
@@ -2656,9 +2495,7 @@ function positionTip(e) {
 function showPartTip(pn, e) {
   const cleanPn = String(pn || '').trim();
   if (!cleanPn) { hideTip(); return; }
-  if (state.partReady !== true && !state.metaFetching) {
-    setTimeout(() => fetchMetaInfoBg(true), 0);
-  }
+  if (state.partReady !== true && !state.metaFetching) setTimeout(() => fetchMetaInfoBg(true), 0);
   const match = getPartMatch(cleanPn);
   const srcName = state.partInfo.sheetName || '공정진행';
   const gTitle = state.partInfo.gTitle || '외경';
@@ -2673,24 +2510,14 @@ function showPartTip(pn, e) {
         '<div class="pn-tip-box"><span class="pn-tip-lbl">' + esc(gTitle) + '</span><span class="pn-tip-val">' + esc(gVal) + '</span></div>' +
         '<div class="pn-tip-box"><span class="pn-tip-lbl">' + esc(hTitle) + '</span><span class="pn-tip-val">' + esc(hVal) + '</span></div>' +
       '</div>';
-  } else if (state.partReady === 'need_deploy') {
-    bodyHtml = '<div class="pn-tip-warn">Apps Script [새 버전] 배포 후 새로고침해 주세요.</div>';
-  } else if (state.partReady === 'err') {
-    bodyHtml = '<div class="pn-tip-warn">조회 지연 — 상단 [새로고침]을 눌러 주세요.</div>';
   } else if (state.partReady !== true) {
     bodyHtml = '<div class="pn-tip-empty">외경·두께 정보 불러오는 중…</div>';
-  } else if (state.partInfo.error) {
-    bodyHtml = '<div class="pn-tip-warn">조회 오류: ' + esc(state.partInfo.error) + '</div>';
   } else {
-    bodyHtml = '<div class="pn-tip-empty">일치하는 품번(C열) 데이터가 없습니다.</div>';
+    bodyHtml = '<div class="pn-tip-empty">일치하는 품번 데이터가 없습니다.</div>';
   }
 
   tipEl.classList.remove('bulk-wait', 'bulk-clean', 'wip-tip', 'outplan-tip');
-  tipEl.innerHTML =
-    '<div class="pn-tip-head">' +
-      '<span class="pn-tip-code">' + esc(cleanPn) + '</span>' +
-      '<span class="pn-tip-src">' + esc(srcName) + '</span>' +
-    '</div>' + bodyHtml;
+  tipEl.innerHTML = '<div class="pn-tip-head"><span class="pn-tip-code">' + esc(cleanPn) + '</span><span class="pn-tip-src">' + esc(srcName) + '</span></div>' + bodyHtml;
   tipEl.style.display = 'block';
   positionTip(e);
 }
@@ -2725,14 +2552,10 @@ function showShipTip(item, td, e) {
   const kfQty = Number(split[0]) || 0;
   const rfQty = Number(split[1]) || 0;
   const dk = td.dataset.date || '';
-
   tipEl.classList.remove('bulk-clean', 'wip-tip', 'outplan-tip');
   tipEl.classList.add('bulk-wait');
   tipEl.innerHTML =
-    '<div class="pn-tip-head">' +
-      '<span class="pn-tip-code">' + esc(item.pn || '') + (dk ? ' ' + esc(dk) : '') + ' (출하 수량)</span>' +
-      '<span class="pn-tip-src">출하 구분</span>' +
-    '</div>' +
+    '<div class="pn-tip-head"><span class="pn-tip-code">' + esc(item.pn || '') + (dk ? ' ' + esc(dk) : '') + ' (출하 수량)</span><span class="pn-tip-src">출하 구분</span></div>' +
     '<div class="pn-tip-grid">' +
       '<div class="pn-tip-box"><span class="pn-tip-lbl">KF 출하</span><span class="pn-tip-val kf">' + kfQty.toLocaleString() + '개</span></div>' +
       '<div class="pn-tip-box"><span class="pn-tip-lbl">RF 출하</span><span class="pn-tip-val rf">' + rfQty.toLocaleString() + '개</span></div>' +
@@ -2747,48 +2570,22 @@ function showWipTip(item, e) {
   const pn = String(item.pn || '').trim();
   const srcName = isOutWip ? (state.outWipInfo.sheetName || '협력사 재공') : (state.erpInfo.sheetName || '정삭 재공 시리얼');
   const list = isOutWip ? getOutWipMatch(item) : getErpMatch(item);
-
   let bodyHtml = '';
   if (list) {
-    if (isOutWip) { if (!state.outWipFetching && Date.now() - state.outWipAt > 60000) setTimeout(() => fetchOutWipBg(false), 0); }
-    else if (!state.erpFetching && Date.now() - state.erpAt > 60000) setTimeout(() => fetchErpBg(false), 0);
     if (isOutWip) {
       const totalQty = list.reduce((acc, pair) => acc + (Number(pair[1]) || 0), 0);
-      const preview = list.length
-        ? list.map(pair => pair[0] + ' ' + Number(pair[1]).toLocaleString() + '개').join(' · ')
-        : '일치하는 협력사 재공 없음';
-      bodyHtml =
-        '<div class="pn-tip-sub">총 <b>' + totalQty.toLocaleString() + '개</b> (' + list.length + '개 협력사)</div>' +
-        '<div class="pn-tip-extra">' +
-          '<div class="pn-tip-extra-lbl">협력사별 외주 재공</div>' +
-          '<div class="pn-tip-sn-preview">' + esc(preview) + '</div>' +
-        '</div>' +
-        '<div class="pn-tip-hint">클릭하면 상세 보기가 열립니다.</div>';
+      const preview = list.length ? list.map(pair => pair[0] + ' ' + Number(pair[1]).toLocaleString() + '개').join(' · ') : '일치하는 협력사 재공 없음';
+      bodyHtml = '<div class="pn-tip-sub">총 <b>' + totalQty.toLocaleString() + '개</b> (' + list.length + '개 협력사)</div><div class="pn-tip-extra"><div class="pn-tip-extra-lbl">협력사별 외주 재공</div><div class="pn-tip-sn-preview">' + esc(preview) + '</div></div><div class="pn-tip-hint">클릭하면 상세 팝업이 열립니다</div>';
     } else {
-      const preview = list.length
-        ? list.slice(0, 14).join(', ') + (list.length > 14 ? ' 외 ' + (list.length - 14) + '건' : '')
-        : '일치하는 시리얼 없음';
-      bodyHtml =
-        '<div class="pn-tip-sub">정삭 재공 시리얼 <b>' + list.length.toLocaleString() + '건</b></div>' +
-        '<div class="pn-tip-extra">' +
-          '<div class="pn-tip-extra-lbl">시리얼 목록</div>' +
-          '<div class="pn-tip-sn-preview">' + esc(preview) + '</div>' +
-        '</div>' +
-        '<div class="pn-tip-hint">클릭하면 시리얼 전체 나열 및 복사가 열립니다.</div>';
+      const preview = list.length ? list.slice(0, 14).join(', ') + (list.length > 14 ? ' 외 ' + (list.length - 14) + '건' : '') : '일치하는 시리얼 없음';
+      bodyHtml = '<div class="pn-tip-sub">정삭 재공 시리얼 <b>' + list.length.toLocaleString() + '건</b></div><div class="pn-tip-extra"><div class="pn-tip-extra-lbl">시리얼 목록</div><div class="pn-tip-sn-preview">' + esc(preview) + '</div></div><div class="pn-tip-hint">클릭하면 시리얼 복사 팝업이 열립니다</div>';
     }
   } else {
-    if (isOutWip && !state.outWipFetching) setTimeout(() => fetchOutWipBg(false), 0);
-    if (!isOutWip && !state.erpFetching) setTimeout(() => fetchErpBg(false), 0);
     bodyHtml = '<div class="pn-tip-empty">' + esc(srcName) + ' 정보 불러오는 중…</div>';
   }
-
   tipEl.classList.remove('bulk-wait', 'bulk-clean', 'wip-tip', 'outplan-tip');
   tipEl.classList.add('wip-tip');
-  tipEl.innerHTML =
-    '<div class="pn-tip-head">' +
-      '<span class="pn-tip-code">' + esc(pn) + ' (' + esc(item.gubun || '재공') + ')</span>' +
-      '<span class="pn-tip-src">' + esc(srcName) + '</span>' +
-    '</div>' + bodyHtml;
+  tipEl.innerHTML = '<div class="pn-tip-head"><span class="pn-tip-code">' + esc(pn) + ' (' + esc(item.gubun || '재공') + ')</span><span class="pn-tip-src">' + esc(srcName) + '</span></div>' + bodyHtml;
   tipEl.style.display = 'block';
   positionTip(e);
 }
@@ -2798,32 +2595,17 @@ function showOutPlanTip(item, dateKey, e) {
   const pn = String(item.pn || '').trim();
   const srcName = (state.outWipInfo && state.outWipInfo.sheetName) || '협력사 재공';
   const list = getOutPlanMatch(item, dateKey);
-
   let bodyHtml = '';
   if (list) {
     const totalQty = list.reduce((acc, pair) => acc + (Number(pair[1]) || 0), 0);
-    const preview = list.length
-      ? list.map(pair => pair[0] + ' ' + Number(pair[1]).toLocaleString() + '개').join(' · ')
-      : (dateKey ? esc(dateKey) + ' 입고일 매칭 내역 없음' : '일자 정보 없음');
-    bodyHtml =
-      '<div class="pn-tip-sub">' + (dateKey ? esc(dateKey) + ' · ' : '') + '총 <b>' + totalQty.toLocaleString() + '개</b></div>' +
-      '<div class="pn-tip-extra">' +
-        '<div class="pn-tip-extra-lbl">협력사별 외주 입고 계획 (' + esc(dateKey || '-') + ')</div>' +
-        '<div class="pn-tip-sn-preview">' + esc(preview) + '</div>' +
-      '</div>' +
-      '<div class="pn-tip-hint">클릭하면 상세 보기가 열립니다.</div>';
+    const preview = list.length ? list.map(pair => pair[0] + ' ' + Number(pair[1]).toLocaleString() + '개').join(' · ') : (dateKey ? esc(dateKey) + ' 입고일 매칭 내역 없음' : '일자 정보 없음');
+    bodyHtml = '<div class="pn-tip-sub">' + (dateKey ? esc(dateKey) + ' · ' : '') + '총 <b>' + totalQty.toLocaleString() + '개</b></div><div class="pn-tip-extra"><div class="pn-tip-extra-lbl">협력사별 외주 입고 계획</div><div class="pn-tip-sn-preview">' + esc(preview) + '</div></div><div class="pn-tip-hint">클릭하면 업체별 입고 내역 팝업이 열립니다</div>';
   } else {
-    if (!state.outWipFetching) setTimeout(() => fetchOutWipBg(false), 0);
     bodyHtml = '<div class="pn-tip-empty">' + esc(srcName) + ' 정보 불러오는 중…</div>';
   }
-
   tipEl.classList.remove('bulk-wait', 'bulk-clean', 'wip-tip', 'outplan-tip');
   tipEl.classList.add('outplan-tip');
-  tipEl.innerHTML =
-    '<div class="pn-tip-head">' +
-      '<span class="pn-tip-code">' + esc(pn) + (dateKey ? ' ' + esc(dateKey) : '') + '</span>' +
-      '<span class="pn-tip-src">' + esc(srcName) + '</span>' +
-    '</div>' + bodyHtml;
+  tipEl.innerHTML = '<div class="pn-tip-head"><span class="pn-tip-code">' + esc(pn) + (dateKey ? ' ' + esc(dateKey) : '') + '</span><span class="pn-tip-src">' + esc(srcName) + '</span></div>' + bodyHtml;
   tipEl.style.display = 'block';
   positionTip(e);
 }
@@ -2831,79 +2613,36 @@ function showOutPlanTip(item, dateKey, e) {
 function showBulkTip(item, e) {
   if (!item || !item.bulkType) { hideTip(); return; }
   const isClean = item.bulkType === 'clean';
-  const isWait = item.bulkType === 'wait';
   const typeLabel = BULK_LABEL_MAP[item.bulkType] || String(item.gubun || '').trim() || 'BULK';
-  const match = getBulkMatch(item);
+  const match = getBulkMatch(item) || [0, 0];
   const serials = getBulkSerials(item);
   const cleanDates = isClean ? getBulkCleanDates(item) : [];
   const srcName = state.bulkInfo.sheetName || 'BULK RAW';
   const cleanPn = normPn(item.pn).toUpperCase();
 
-  let bodyHtml = '';
-  if (match) {
-    const kfCnt = Number(match[0]) || 0;
-    const rfCnt = Number(match[1]) || 0;
-    const totalRows = isClean ? (Number(state.bulkInfo.cleanRows) || 0) : (isWait ? (Number(state.bulkInfo.waitRows) || 0) : getBulkItemsList(item.bulkType).length);
-    const dbg = state.bulkInfo.debug || '';
-
-    let extraHtml = '';
-    if (isClean) {
-      const totalOut = cleanDates.reduce((acc, p) => acc + p[1], 0);
-      const datePills = cleanDates.length
-        ? cleanDates.map(p => '<span class="pn-tip-d-pill">' + esc(p[0]) + ': ' + p[1].toLocaleString() + '개</span>').join('')
-        : '<span class="pn-tip-empty">Z열 출고 날짜 기록 없음</span>';
-      extraHtml +=
-        '<div class="pn-tip-extra">' +
-          '<div class="pn-tip-extra-lbl">세정 Z열 날짜별 출고 (총 ' + totalOut.toLocaleString() + '개)</div>' +
-          '<div class="pn-tip-dates">' + datePills + '</div>' +
-        '</div>';
-    }
-
-    const snPreview = serials.length
-      ? serials.slice(0, 12).join(', ') + (serials.length > 12 ? ' 외 ' + (serials.length - 12) + '건' : '')
-      : '일치하는 I열 시리얼 없음';
-
-    extraHtml +=
-      '<div class="pn-tip-extra">' +
-        '<div class="pn-tip-extra-lbl">I열 시리얼 (' + serials.length.toLocaleString() + '건)</div>' +
-        '<div class="pn-tip-sn-preview">' + esc(snPreview) + '</div>' +
-      '</div>' +
-      '<div class="pn-tip-hint">클릭하면 시리얼 전체 나열 및 복사 팝업이 열립니다.</div>';
-
-    bodyHtml =
-      '<div class="pn-tip-grid">' +
-        '<div class="pn-tip-box"><span class="pn-tip-lbl">KF ' + typeLabel + '</span><span class="pn-tip-val kf">' + kfCnt.toLocaleString() + '개</span></div>' +
-        '<div class="pn-tip-box"><span class="pn-tip-lbl">RF ' + typeLabel + '</span><span class="pn-tip-val rf">' + rfCnt.toLocaleString() + '개</span></div>' +
-      '</div>' +
-      extraHtml +
-      (state.bulkInfo.error ? '<div class="pn-tip-warn" style="margin-top:4px">오류: ' + esc(state.bulkInfo.error) + '</div>' :
-       (totalRows === 0 && dbg ? '<div class="pn-tip-empty" style="margin-top:4px">' + esc(dbg) + '</div>' : ''));
-  } else if (state.bulkReady === 'need_deploy') {
-    bodyHtml = '<div class="pn-tip-warn">Apps Script [새 버전] 배포 후 새로고침해 주세요.</div>';
-  } else if (state.bulkReady === 'err') {
-    bodyHtml = '<div class="pn-tip-warn">조회 지연 — 상단 [새로고침]을 눌러 주세요.</div>';
-  } else if (!state.bulkReady) {
-    bodyHtml = '<div class="pn-tip-empty">BULK RAW 정보 불러오는 중…</div>';
+  let extraHtml = '';
+  if (isClean) {
+    const totalOut = cleanDates.reduce((acc, p) => acc + p[1], 0);
+    const datePills = cleanDates.length
+      ? cleanDates.map(p => '<span class="pn-tip-d-pill">' + esc(p[0]) + ': ' + p[1].toLocaleString() + '개</span>').join('')
+      : '<span class="pn-tip-empty">날짜별 출고 기록 없음</span>';
+    extraHtml += '<div class="pn-tip-extra"><div class="pn-tip-extra-lbl">날짜별 출고 (총 ' + totalOut.toLocaleString() + '개)</div><div class="pn-tip-dates">' + datePills + '</div></div>';
   }
+  const snPreview = serials.length ? serials.slice(0, 12).join(', ') + (serials.length > 12 ? ' 외 ' + (serials.length - 12) + '건' : '') : '일치하는 시리얼 없음';
+  extraHtml += '<div class="pn-tip-extra"><div class="pn-tip-extra-lbl">시리얼 (' + serials.length.toLocaleString() + '건)</div><div class="pn-tip-sn-preview">' + esc(snPreview) + '</div></div><div class="pn-tip-hint">클릭하면 시리얼 복사 팝업이 열립니다</div>';
 
   tipEl.classList.remove('bulk-wait', 'bulk-clean', 'wip-tip', 'outplan-tip');
   tipEl.classList.add(isClean ? 'bulk-clean' : 'bulk-wait');
   tipEl.innerHTML =
-    '<div class="pn-tip-head">' +
-      '<span class="pn-tip-code">' + esc(cleanPn) + ' (' + typeLabel + ')</span>' +
-      '<span class="pn-tip-src">' + esc(srcName) + '</span>' +
-    '</div>' + bodyHtml;
+    '<div class="pn-tip-head"><span class="pn-tip-code">' + esc(cleanPn) + ' (' + typeLabel + ')</span><span class="pn-tip-src">' + esc(srcName) + '</span></div>' +
+    '<div class="pn-tip-grid"><div class="pn-tip-box"><span class="pn-tip-lbl">KF ' + typeLabel + '</span><span class="pn-tip-val kf">' + (Number(match[0]) || 0).toLocaleString() + '개</span></div><div class="pn-tip-box"><span class="pn-tip-lbl">RF ' + typeLabel + '</span><span class="pn-tip-val rf">' + (Number(match[1]) || 0).toLocaleString() + '개</span></div></div>' +
+    extraHtml;
   tipEl.style.display = 'block';
   positionTip(e);
 }
 
 const erpPopEl = $('erpPop');
-let erpPopItem = null;
-let erpPopMode = 'wip';
-let erpPopDateKey = '';
-let erpPopPos = { x: 0, y: 0 };
-let erpPopAnchorTd = null;
-
+let erpPopItem = null, erpPopMode = 'wip', erpPopDateKey = '', erpPopPos = { x: 0, y: 0 }, erpPopAnchorTd = null;
 function placePopAt(x0, y0) {
   erpPopEl.style.display = 'block';
   const rect = erpPopEl.getBoundingClientRect();
@@ -2912,260 +2651,234 @@ function placePopAt(x0, y0) {
   if (y + rect.height > window.innerHeight - 8) y = Math.max(8, y0 - rect.height - 12);
   erpPopEl.style.transform = 'translate3d(' + Math.round(x) + 'px,' + Math.round(y) + 'px,0)';
 }
+function hideErpPop() { erpPopItem = null; erpPopDateKey = ''; erpPopAnchorTd = null; if (erpPopEl) erpPopEl.style.display = 'none'; }
+function hideTip() { activeTip = null; if (tipEl) tipEl.style.display = 'none'; }
 
-function showOutPlanPop(item, dateKey, e, anchorTd) {
-  if (!item) return;
+function renderSerialChips(list, cls) {
+  if (!list || !list.length) return '<div class="erp-sn-none">일치하는 시리얼이 없습니다.</div>';
+  return '<div class="erp-sn-list ' + cls + '">' + list.map(sn => '<span class="erp-sn">' + esc(sn) + '</span>').join('') + '</div>';
+}
+
+function showErpPop(item, e, mode) {
+  if (!item) { hideErpPop(); return; }
+  erpPopItem = item;
+  erpPopMode = mode || (item.outWip ? 'outwip' : 'wip');
+  erpPopDateKey = '';
+  if (e) { erpPopPos = { x: e.clientX, y: e.clientY }; erpPopAnchorTd = e.target.closest('td'); }
+
+  const isOutWip = erpPopMode === 'outwip';
+  const pn = String(item.pn || '').trim();
+  const cleanPn = normPn(pn).toUpperCase();
+  const srcName = isOutWip ? (state.outWipInfo.sheetName || '협력사 재공') : (state.erpInfo.sheetName || '정삭 재공 시리얼');
+
+  let innerHtml = '';
+  if (isOutWip) {
+    const list = getOutWipMatch(item);
+    if (!list) {
+      if (!state.outWipFetching) setTimeout(() => fetchOutWipBg(false), 0);
+      const sec = Math.max(0, Math.round((Date.now() - (state.outWipAt || Date.now())) / 1000));
+      innerHtml = '<div class="pn-tip-empty">협력사 재공 조회 중… (<span id="erpSec">' + sec + '</span>초)</div>';
+    } else if (!list.length) {
+      innerHtml = '<div class="erp-sn-none">일치하는 협력사 외주 재공이 없습니다.</div>';
+    } else {
+      const totalQty = list.reduce((acc, pair) => acc + (Number(pair[1]) || 0), 0);
+      innerHtml =
+        '<div class="erp-sec"><div class="erp-sec-hd"><span>협력사별 외주 재공</span><b class="wk">총 ' + totalQty.toLocaleString() + '개</b></div>' +
+        '<div class="erp-date-grid">' +
+          list.map(pair => '<span class="erp-date-chip">' + esc(pair[0]) + ' <b>' + (Number(pair[1]) || 0).toLocaleString() + '개</b></span>').join('') +
+        '</div></div>';
+    }
+  } else {
+    const list = getErpMatch(item);
+    if (!list) {
+      if (!state.erpFetching) setTimeout(() => fetchErpBg(false), 0);
+      const sec = Math.max(0, Math.round((Date.now() - (state.erpAt || Date.now())) / 1000));
+      innerHtml = '<div class="pn-tip-empty">정삭 재공 시리얼 조회 중… (<span id="erpSec">' + sec + '</span>초)</div>';
+    } else {
+      innerHtml =
+        '<div class="erp-sec"><div class="erp-sec-hd"><span>시리얼 목록 (' + list.length.toLocaleString() + '건)</span><b class="wk">' + esc(cleanPn) + '</b></div>' +
+        renderSerialChips(list, 'wk') + '</div>' +
+        '<div class="erp-pop-actions">' +
+          '<button type="button" class="erp-btn primary" id="erpCopyBtn">시리얼 복사 (' + list.length + ')</button>' +
+          '<span class="erp-copied" id="erpCopied"></span>' +
+        '</div>';
+    }
+  }
+
+  erpPopEl.classList.remove('bulk-wait', 'bulk-clean', 'outplan-pop');
+  erpPopEl.innerHTML =
+    '<div class="pn-tip-head"><span class="pn-tip-code">' + esc(cleanPn) + ' (' + esc(item.gubun || '재공') + ')</span>' +
+    '<div style="display:flex;align-items:center;gap:6px"><span class="pn-tip-src">' + esc(srcName) + '</span><button type="button" class="erp-pop-x" id="erpPopX" title="닫기">✕</button></div></div>' +
+    innerHtml;
+  placePopAt(erpPopPos.x, erpPopPos.y);
+}
+
+function showBulkPop(item, e, mode) {
+  if (!item || !item.bulkType) { hideErpPop(); return; }
+  erpPopItem = item;
+  erpPopMode = mode || (item.bulkType === 'clean' ? 'bulk-clean' : 'bulk-wait');
+  erpPopDateKey = '';
+  if (e) { erpPopPos = { x: e.clientX, y: e.clientY }; erpPopAnchorTd = e.target.closest('td'); }
+
+  const isClean = item.bulkType === 'clean';
+  const typeLabel = BULK_LABEL_MAP[item.bulkType] || String(item.gubun || '').trim() || 'BULK';
+  const match = getBulkMatch(item) || [0, 0];
+  const serials = getBulkSerials(item);
+  const cleanDates = isClean ? getBulkCleanDates(item) : [];
+  const srcName = state.bulkInfo.sheetName || 'BULK RAW';
+  const cleanPn = normPn(item.pn).toUpperCase();
+
+  let dateSecHtml = '';
+  if (isClean) {
+    const totalOut = cleanDates.reduce((acc, p) => acc + p[1], 0);
+    dateSecHtml =
+      '<div class="erp-sec"><div class="erp-sec-hd"><span>날짜별 출고</span><b class="cl">총 ' + totalOut.toLocaleString() + '개</b></div>' +
+      (cleanDates.length
+        ? '<div class="erp-date-grid">' + cleanDates.map(p => '<span class="erp-date-chip">' + esc(p[0]) + ' <b>' + p[1].toLocaleString() + '개</b></span>').join('') + '</div>'
+        : '<div class="erp-sn-none">날짜별 출고 기록 없음</div>') +
+      '</div>';
+  }
+
+  erpPopEl.classList.remove('bulk-wait', 'bulk-clean', 'outplan-pop');
+  erpPopEl.classList.add(isClean ? 'bulk-clean' : 'bulk-wait');
+  erpPopEl.innerHTML =
+    '<div class="pn-tip-head"><span class="pn-tip-code">' + esc(cleanPn) + ' (' + typeLabel + ')</span>' +
+    '<div style="display:flex;align-items:center;gap:6px"><span class="pn-tip-src">' + esc(srcName) + '</span><button type="button" class="erp-pop-x" id="erpPopX" title="닫기">✕</button></div></div>' +
+    '<div class="pn-tip-grid"><div class="pn-tip-box"><span class="pn-tip-lbl">KF ' + typeLabel + '</span><span class="pn-tip-val kf">' + (Number(match[0]) || 0).toLocaleString() + '개</span></div><div class="pn-tip-box"><span class="pn-tip-lbl">RF ' + typeLabel + '</span><span class="pn-tip-val rf">' + (Number(match[1]) || 0).toLocaleString() + '개</span></div></div>' +
+    dateSecHtml +
+    '<div class="erp-sec"><div class="erp-sec-hd"><span>시리얼 목록 (' + serials.length.toLocaleString() + '건)</span><b class="' + (isClean ? 'cl' : 'wt') + '">' + esc(cleanPn) + '</b></div>' +
+    renderSerialChips(serials, isClean ? 'cl' : 'wt') + '</div>' +
+    '<div class="erp-pop-actions">' +
+      '<button type="button" class="erp-btn ' + (isClean ? 'clean-pri' : 'wait-pri') + '" id="erpCopyBtn">시리얼 복사 (' + serials.length + ')</button>' +
+      '<span class="erp-copied" id="erpCopied"></span>' +
+    '</div>';
+  placePopAt(erpPopPos.x, erpPopPos.y);
+}
+
+function showOutPlanPop(item, dateKey, e) {
+  if (!item) { hideErpPop(); return; }
   erpPopItem = item;
   erpPopMode = 'outplan';
   erpPopDateKey = dateKey || '';
-  if (anchorTd) erpPopAnchorTd = anchorTd;
-  if (e) { erpPopPos.x = e.clientX; erpPopPos.y = e.clientY; }
+  if (e) { erpPopPos = { x: e.clientX, y: e.clientY }; erpPopAnchorTd = e.target.closest('td'); }
 
   const pn = String(item.pn || '').trim();
-  const info = state.outWipInfo || {};
+  const cleanPn = normPn(pn).toUpperCase();
+  const srcName = (state.outWipInfo && state.outWipInfo.sheetName) || '협력사 재공';
   const list = getOutPlanMatch(item, erpPopDateKey);
+  const allDates = getOutPlanAllDates(item);
 
-  let body = '';
-  if (list) {
-    const totalQty = list.reduce((acc, pair) => acc + (Number(pair[1]) || 0), 0);
-    const dLbl = erpPopDateKey ? (' (' + erpPopDateKey + ')') : '';
-    const chips = list.length
-      ? '<div class="erp-sn-list wk">' + list.map(pair =>
-          '<span class="erp-sn">' + esc(pair[0]) + '<span class="erp-vd-cnt"> ' + Number(pair[1]).toLocaleString() + '개</span></span>'
-        ).join('') + '</div>'
-      : '<div class="erp-sn-none">' + esc(erpPopDateKey || '해당 일자') + ' 입고일 매칭 내역이 없습니다.</div>';
-    body =
-      '<div class="erp-sec"><div class="erp-sec-hd"><span>협력사별 외주 입고 계획' + esc(dLbl) + '</span><b class="wk">총 ' + totalQty.toLocaleString() + '개</b></div>' + chips + '</div>' +
-      '<div class="erp-pop-note">협력사 재공 시트 B열(품번) · D열(입고일) · 4행(일자=' + esc(erpPopDateKey || '-') + ') · A열(협력사)별 집계</div>';
-  } else if (state.outWipReady === 'need_deploy') {
-    body = '<div class="pn-tip-warn">Apps Script [새 버전] 배포 후 새로고침해 주세요.</div>';
-  } else if (state.outWipReady === 'err' && !state.outWipFetching) {
-    body = '<div class="pn-tip-warn">조회 실패 <button class="erp-btn" id="erpRetry">다시 시도</button></div>';
-  } else {
+  let innerHtml = '';
+  if (!list) {
     if (!state.outWipFetching) setTimeout(() => fetchOutWipBg(false), 0);
-    body = '<div class="pn-tip-empty">협력사 재공 조회 중… <b id="erpSec">0</b>초</div>';
+    const sec = Math.max(0, Math.round((Date.now() - (state.outWipAt || Date.now())) / 1000));
+    innerHtml = '<div class="pn-tip-empty">협력사 재공 입고 계획 조회 중… (<span id="erpSec">' + sec + '</span>초)</div>';
+  } else {
+    const totalQty = list.reduce((acc, pair) => acc + (Number(pair[1]) || 0), 0);
+    innerHtml =
+      '<div class="erp-sec"><div class="erp-sec-hd"><span>' + (erpPopDateKey ? esc(erpPopDateKey) + ' 입고 협력사' : '협력사별 입고 계획') + '</span><b class="wk">총 ' + totalQty.toLocaleString() + '개</b></div>' +
+      (list.length
+        ? '<div class="erp-date-grid">' + list.map(pair => '<span class="erp-date-chip">' + esc(pair[0]) + ' <b>' + (Number(pair[1]) || 0).toLocaleString() + '개</b></span>').join('') + '</div>'
+        : '<div class="erp-sn-none">' + (erpPopDateKey ? esc(erpPopDateKey) + ' 입고 예정 내역이 없습니다.' : '입고 예정 내역이 없습니다.') + '</div>') +
+      '</div>';
+
+    if (allDates.length > 0) {
+      innerHtml +=
+        '<div class="erp-sec"><div class="erp-sec-hd"><span>전체 입고 예정일</span><span style="color:#64748b">' + allDates.length + '일</span></div>' +
+        '<div class="pn-tip-dates">' + allDates.map(d => '<span class="pn-tip-d-pill">' + esc(d[0]) + ': ' + d[1].toLocaleString() + '개</span>').join('') + '</div></div>';
+    }
   }
 
   erpPopEl.classList.remove('bulk-wait', 'bulk-clean');
   erpPopEl.classList.add('outplan-pop');
   erpPopEl.innerHTML =
-    '<div class="pn-tip-head">' +
-      '<span class="pn-tip-code">' + esc(pn) + (erpPopDateKey ? ' ' + esc(erpPopDateKey) : '') + '</span>' +
-      '<span><span class="pn-tip-src">' + esc(info.sheetName || '협력사 재공') + '</span> <button class="erp-pop-x" id="erpPopX" title="닫기">✕</button></span>' +
-    '</div>' +
-    '<div class="pn-tip-sub">' + esc(item.nm || '') + (item.gubun ? ' · ' + esc(item.gubun) : '') + '</div>' + body;
-
+    '<div class="pn-tip-head"><span class="pn-tip-code">' + esc(cleanPn) + (erpPopDateKey ? ' ' + esc(erpPopDateKey) : '') + '</span>' +
+    '<div style="display:flex;align-items:center;gap:6px"><span class="pn-tip-src">' + esc(srcName) + '</span><button type="button" class="erp-pop-x" id="erpPopX" title="닫기">✕</button></div></div>' +
+    innerHtml;
   placePopAt(erpPopPos.x, erpPopPos.y);
 }
 
-function showBulkPop(item, e, mode, anchorTd) {
-  if (!item || !item.bulkType) return;
-  erpPopItem = item;
-  erpPopMode = mode || (item.bulkType === 'clean' ? 'bulk-clean' : 'bulk-wait');
-  if (anchorTd) erpPopAnchorTd = anchorTd;
-  if (e) { erpPopPos.x = e.clientX; erpPopPos.y = e.clientY; }
-
-  const isClean = item.bulkType === 'clean';
-  const typeLabel = BULK_LABEL_MAP[item.bulkType] || String(item.gubun || '').trim() || 'BULK';
-  const cleanPn = normPn(item.pn).toUpperCase();
-  const serials = getBulkSerials(item);
-  const cleanDates = isClean ? getBulkCleanDates(item) : [];
-  const totalOut = cleanDates.reduce((acc, p) => acc + p[1], 0);
-
-  let dateSecHtml = '';
-  if (isClean) {
-    const chips = cleanDates.length
-      ? cleanDates.map(p =>
-          '<span class="erp-date-chip">' + esc(p[0]) + ' <b>' + Number(p[1]).toLocaleString() + '개</b></span>'
-        ).join('')
-      : '<div class="erp-sn-none">Z열 출고 날짜 데이터가 없습니다.</div>';
-    dateSecHtml =
-      '<div class="erp-sec">' +
-        '<div class="erp-sec-hd"><span>세정 출고 일자별 수량 (Z열)</span><b class="cl">총 ' + totalOut.toLocaleString() + '개</b></div>' +
-        '<div class="erp-date-grid">' + chips + '</div>' +
-      '</div>';
-  }
-
-  const snChips = serials.length
-    ? '<div class="erp-sn-list ' + (isClean ? 'cl' : 'wt') + '">' +
-        serials.map(sn => '<span class="erp-sn">' + esc(sn) + '</span>').join('') +
-      '</div>'
-    : '<div class="erp-sn-none">일치하는 I열 시리얼이 없습니다.</div>';
-
-  const copyBar = serials.length
-    ? '<div class="erp-pop-actions">' +
-        '<button class="erp-btn ' + (isClean ? 'clean-pri' : 'wait-pri') + '" id="erpCopySn">복사하기</button>' +
-        '<span class="erp-copied" id="erpCopied"></span>' +
-      '</div>'
-    : '';
-
-  const body =
-    dateSecHtml +
-    '<div class="erp-sec">' +
-      '<div class="erp-sec-hd"><span>시리얼 목록 (I열)</span><b class="' + (isClean ? 'cl' : 'wt') + '">' + serials.length.toLocaleString() + '건</b></div>' +
-      snChips +
-    '</div>' +
-    copyBar;
-
-  erpPopEl.classList.remove('bulk-wait', 'bulk-clean', 'outplan-pop');
-  erpPopEl.classList.add(isClean ? 'bulk-clean' : 'bulk-wait');
-  erpPopEl.innerHTML =
-    '<div class="pn-tip-head">' +
-      '<span class="pn-tip-code">' + esc(cleanPn) + ' · ' + esc(typeLabel) + '</span>' +
-      '<span><span class="pn-tip-src">' + esc(state.bulkInfo.sheetName || 'BULK RAW') + '</span> <button class="erp-pop-x" id="erpPopX" title="닫기">✕</button></span>' +
-    '</div>' +
-    '<div class="pn-tip-sub">' + esc(item.nm || '') + '</div>' + body;
-
-  placePopAt(erpPopPos.x, erpPopPos.y);
-}
-
-function showErpPop(item, e, mode, anchorTd) {
+function showCovPop(td, e) {
+  const p = String(td.dataset.cov || '').split('|');
+  const typeLbl = p[0] || '';
+  const stock = Number(p[1]) || 0;
+  const ship = Number(p[2]) || 0;
+  const take = Number(p[3]) || 0;
+  const need = Number(p[4]) || 0;
+  const tr = td.closest('tr');
+  const item = tr ? state.filteredRows[Number(tr.dataset.idx)] : null;
   if (!item) return;
+  const dk = td.dataset.date || '';
+  const cleanPn = normPn(item.pn).toUpperCase();
+
   erpPopItem = item;
-  erpPopMode = mode || (item.outWip ? 'outwip' : 'wip');
-  if (anchorTd) erpPopAnchorTd = anchorTd;
-  if (e) { erpPopPos.x = e.clientX; erpPopPos.y = e.clientY; }
-  const pn = String(item.pn || '').trim();
-  const isOutWip = erpPopMode === 'outwip';
-  const info = isOutWip ? (state.outWipInfo || {}) : (state.erpInfo || {});
-  const readyState = isOutWip ? state.outWipReady : state.erpReady;
-  const fetchingState = isOutWip ? state.outWipFetching : state.erpFetching;
-  const list = isOutWip ? getOutWipMatch(item) : getErpMatch(item);
+  erpPopMode = 'cov';
+  erpPopDateKey = dk;
+  if (e) { erpPopPos = { x: e.clientX, y: e.clientY }; erpPopAnchorTd = td; }
 
-  let body = '';
-  let hasList = false;
-  if (list) {
-    hasList = true;
-    if (isOutWip) {
-      const totalQty = list.reduce((acc, pair) => acc + (Number(pair[1]) || 0), 0);
-      const tLbl = info.todayLabel ? (' (' + info.todayLabel + ')') : '';
-      const chips = list.length
-        ? '<div class="erp-sn-list wk">' + list.map(pair =>
-            '<span class="erp-sn">' + esc(pair[0]) + '<span class="erp-vd-cnt"> ' + Number(pair[1]).toLocaleString() + '개</span></span>'
-          ).join('') + '</div>'
-        : '<div class="erp-sn-none">일치하는 협력사 재공이 없습니다.</div>';
-      body =
-        '<div class="erp-sec"><div class="erp-sec-hd"><span>협력사별 외주 재공 수량' + esc(tLbl) + '</span><b class="wk">총 ' + totalQty.toLocaleString() + '개</b></div>' + chips + '</div>' +
-        '<div class="erp-pop-note">협력사 재공 시트 B열(도면번호) · 상태=외주 재공 · A열(협력사)별 집계 · 서버 ' + esc(state.build || '확인 중') + '</div>' +
-        (info.error ? '<div class="pn-tip-warn" style="margin-top:4px">오류: ' + esc(info.error) + '</div>' :
-         (Number(info.totalRows) === 0 && info.debug ? '<div class="pn-tip-empty" style="margin-top:4px">' + esc(info.debug) + '</div>' : ''));
-    } else {
-      const chips = list.length
-        ? '<div class="erp-sn-list wk">' + list.map(s => '<span class="erp-sn">' + esc(s) + '</span>').join('') + '</div>'
-        : '<div class="erp-sn-none">일치하는 시리얼이 없습니다.</div>';
-      body =
-        '<div class="erp-sec"><div class="erp-sec-hd"><span>정삭 재공 시리얼 (H열)</span><b class="wk">' + list.length.toLocaleString() + '건</b></div>' + chips + '</div>' +
-        '<div class="erp-pop-note">정삭 재공 시리얼 시트 A열(품번) 일치 · H열 시리얼</div>' +
-        (info.error ? '<div class="pn-tip-warn" style="margin-top:4px">오류: ' + esc(info.error) + '</div>' :
-         (Number(info.totalRows) === 0 && info.debug ? '<div class="pn-tip-empty" style="margin-top:4px">' + esc(info.debug) + '</div>' : ''));
-    }
-  } else if (readyState === 'need_deploy') {
-    body = '<div class="pn-tip-warn">Apps Script [새 버전] 배포 후 새로고침해 주세요.</div>';
-  } else if (readyState === 'err' && !fetchingState) {
-    body = '<div class="pn-tip-warn">조회 실패 <button class="erp-btn" id="erpRetry">다시 시도</button></div>';
-  } else {
-    if (!fetchingState) setTimeout(() => (isOutWip ? fetchOutWipBg(false) : fetchErpBg(false)), 0);
-    body = '<div class="pn-tip-empty">' + esc(isOutWip ? '협력사 재공' : '정삭 재공 시리얼') + ' 조회 중… <b id="erpSec">0</b>초</div>';
-  }
-
-  if (hasList && fetchingState) body += '<div class="erp-pop-note">최신 데이터 확인 중…</div>';
-
-  const copyBar = (!isOutWip && hasList && list.length)
-    ? '<div class="erp-pop-actions"><button class="erp-btn primary" id="erpCopySn">복사하기</button><span class="erp-copied" id="erpCopied"></span></div>'
-    : '';
-
-  erpPopEl.classList.remove('bulk-wait', 'bulk-clean', 'outplan-pop');
+  erpPopEl.classList.remove('bulk-wait', 'bulk-clean');
+  erpPopEl.classList.add('outplan-pop');
   erpPopEl.innerHTML =
-    '<div class="pn-tip-head">' +
-      '<span class="pn-tip-code">' + esc(pn) + '</span>' +
-      '<span><span class="pn-tip-src">' + esc(info.sheetName || (isOutWip ? '협력사 재공' : '정삭 재공 시리얼')) + '</span> <button class="erp-pop-x" id="erpPopX" title="닫기">✕</button></span>' +
-    '</div>' +
-    '<div class="pn-tip-sub">' + esc(item.nm || '') + (item.gubun ? ' · ' + esc(item.gubun) : '') + '</div>' + body + copyBar;
-
+    '<div class="pn-tip-head"><span class="pn-tip-code">' + esc(cleanPn) + (dk ? ' ' + esc(dk) : '') + '</span>' +
+    '<div style="display:flex;align-items:center;gap:6px"><span class="pn-tip-src">' + esc(typeLbl) + ' 충족 상세</span><button type="button" class="erp-pop-x" id="erpPopX" title="닫기">✕</button></div></div>' +
+    '<div class="pn-tip-grid">' +
+      '<div class="pn-tip-box"><span class="pn-tip-lbl">계획 수량</span><span class="pn-tip-val">' + need.toLocaleString() + '개</span></div>' +
+      '<div class="pn-tip-box"><span class="pn-tip-lbl">충족 수량</span><span class="pn-tip-val" style="color:#15803d">' + take.toLocaleString() + '개</span></div>' +
+      '<div class="pn-tip-box"><span class="pn-tip-lbl">부족 수량</span><span class="pn-tip-val" style="color:#b91c1c">' + Math.max(0, need - take).toLocaleString() + '개</span></div>' +
+      '<div class="pn-tip-box"><span class="pn-tip-lbl">재고 / 오늘출하</span><span class="pn-tip-val" style="font-size:15px">' + stock.toLocaleString() + ' / ' + ship.toLocaleString() + '</span></div>' +
+    '</div>';
   placePopAt(erpPopPos.x, erpPopPos.y);
 }
 
-function erpCopyText(item) {
-  if (erpPopMode === 'bulk-wait' || erpPopMode === 'bulk-clean') {
-    const sns = getBulkSerials(item);
-    return sns.join('\n');
-  }
-  if (erpPopMode === 'outplan') {
-    const list = getOutPlanMatch(item, erpPopDateKey) || [];
-    const totalQty = list.reduce((acc, pair) => acc + (Number(pair[1]) || 0), 0);
-    const vTxt = list.map(pair => pair[0] + ' ' + Number(pair[1]).toLocaleString() + '개');
-    return [
-      '품번: ' + item.pn,
-      (item.nm ? '품명: ' + item.nm : ''),
-      (erpPopDateKey ? '일자: ' + erpPopDateKey : ''),
-      '외주 입고 계획 (총 ' + totalQty.toLocaleString() + '개): ' + (vTxt.join(', ') || '-')
-    ].filter(Boolean).join('\n');
-  }
-  if (erpPopMode === 'outwip') {
-    const list = getOutWipMatch(item);
-    if (!list) return '';
-    const totalQty = list.reduce((acc, pair) => acc + (Number(pair[1]) || 0), 0);
-    const vTxt = list.map(pair => pair[0] + ' ' + pair[1] + '개');
-    return [
-      '품번: ' + item.pn,
-      (item.nm ? '품명: ' + item.nm : ''),
-      '외주 재공 (총 ' + totalQty + '개): ' + (vTxt.join(', ') || '-')
-    ].filter(Boolean).join('\n');
-  }
-  const list = getErpMatch(item);
-  if (!list) return '';
-  return list.join('\n');
-}
-
-function erpSerialText(item) {
-  if (erpPopMode === 'bulk-wait' || erpPopMode === 'bulk-clean') {
-    const sns = getBulkSerials(item);
-    return sns.join('\n');
-  }
-  if (erpPopMode === 'outplan') {
-    const list = getOutPlanMatch(item, erpPopDateKey) || [];
-    return list.map(pair => pair[0] + ' ' + Number(pair[1]).toLocaleString() + '개').join('\n');
-  }
-  if (erpPopMode === 'outwip') {
-    const list = getOutWipMatch(item);
-    return list ? list.map(pair => pair[0] + ': ' + pair[1] + '개').join('\n') : '';
-  }
-  const list = getErpMatch(item);
-  return list ? list.join('\n') : '';
-}
-
-async function copyToClipboard(text) {
+async function copyTextToClip(txt, okMsg) {
+  let ok = false;
   try {
-    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
-  } catch (e) {}
-  try {
+    await navigator.clipboard.writeText(txt);
+    ok = true;
+  } catch (e) {
     const ta = document.createElement('textarea');
-    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    const ok = document.execCommand('copy');
+    ta.value = txt;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
     document.body.removeChild(ta);
-    return ok;
-  } catch (e) { return false; }
-}
-
-async function doErpCopy(text, label) {
-  if (!text) return;
-  const ok = await copyToClipboard(text);
+  }
   const el = $('erpCopied');
-  if (el) { el.textContent = ok ? '✓ ' + label + ' 복사됨' : '복사 실패'; el.style.color = ok ? '#15803d' : '#b91c1c'; }
+  if (!el) return;
+  el.style.color = ok ? '#15803d' : '#b91c1c';
+  el.textContent = ok ? (okMsg || '복사되었습니다.') : '복사에 실패했습니다.';
 }
 
-function hideErpPop() {
-  erpPopItem = null;
-  erpPopDateKey = '';
-  erpPopAnchorTd = null;
-  if (erpPopEl) erpPopEl.style.display = 'none';
-}
+erpPopEl.addEventListener('click', e => {
+  if (e.target.closest('#erpPopX')) { hideErpPop(); return; }
+  if (e.target.closest('#erpCopyBtn')) {
+    if (!erpPopItem) return;
+    let list = [];
+    if (erpPopMode === 'wip') list = getErpMatch(erpPopItem) || [];
+    else if (erpPopMode === 'bulk-wait' || erpPopMode === 'bulk-clean') list = getBulkSerials(erpPopItem) || [];
+    if (!list.length) {
+      copyTextToClip('', '복사할 시리얼이 없습니다.');
+      return;
+    }
+    copyTextToClip(list.join(', '), list.length + '건 복사됨');
+  }
+});
 
-function hideTip() {
-  activeTip = null;
-  if (tipEl) tipEl.style.display = 'none';
-}
+document.addEventListener('click', e => {
+  if (!erpPopEl || erpPopEl.style.display === 'none') return;
+  if (e.target.closest('#erpPop')) return;
+  const clickedTd = e.target.closest('#wrap td');
+  if (clickedTd && clickedTd === erpPopAnchorTd) return;
+  hideErpPop();
+}, true);
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && erpPopEl && erpPopEl.style.display !== 'none') {
+    hideErpPop();
+  }
+});
 
 $('dashBar').addEventListener('click', e => {
   const tglAll = e.target.closest('#dashToggleAll');
@@ -3184,165 +2897,74 @@ $('dashBar').addEventListener('click', e => {
   applyFilter(true);
 });
 
+$('wrap').addEventListener('click', e => {
+  const td = e.target.closest('td');
+  if (!td || td.classList.contains('fz')) return;
+  const tr = td.closest('tr');
+  if (!tr) return;
+  const item = state.filteredRows[Number(tr.dataset.idx)];
+  if (!item) return;
+
+  if (td.dataset.cov && (td.classList.contains('cov-p') || td.classList.contains('cov-none'))) {
+    showCovPop(td, e);
+    return;
+  }
+
+  if (!isNumberCell(td)) return;
+
+  if (tr.classList.contains('is-outplan')) {
+    const dk = td.dataset.date || '';
+    showOutPlanPop(item, dk, e);
+    return;
+  }
+
+  if (isTodayNumberCell(td)) {
+    if (item.bulkType) {
+      showBulkPop(item, e, item.bulkType === 'clean' ? 'bulk-clean' : 'bulk-wait');
+      return;
+    }
+    if (item.outWip) {
+      showErpPop(item, e, 'outwip');
+      return;
+    }
+    if (item.erp) {
+      showErpPop(item, e, 'wip');
+      return;
+    }
+  }
+});
+
 $('wrap').addEventListener('mouseover', e => {
   const td = e.target.closest('td');
   if (!td) return;
   if (activeTip && activeTip.el === td) return;
-
-  if (td.dataset.cov) {
-    activeTip = { el: td, type: 'cov' };
-    showCovTip(td, e);
-    return;
-  }
-
-  if (td.classList.contains('pn')) {
-    const pn = td.dataset.pn || td.textContent;
-    activeTip = { el: td, type: 'pn', pn };
-    showPartTip(pn, e);
-    return;
-  }
-
+  if (td.dataset.cov) { activeTip = { el: td, type: 'cov' }; showCovTip(td, e); return; }
+  if (td.classList.contains('pn')) { const pn = td.dataset.pn || td.textContent; activeTip = { el: td, type: 'pn', pn }; showPartTip(pn, e); return; }
   if (isNumberCell(td)) {
     const tr = td.closest('tr');
     if (tr) {
-      const idx = Number(tr.dataset.idx);
-      const item = state.filteredRows[idx];
+      const item = state.filteredRows[Number(tr.dataset.idx)];
       if (!item) return;
-
       const gClean = String(item.gubun || '').replace(/\s+/g, '');
-      if (gClean.indexOf('출하수량') !== -1 && !/납품/.test(item.gubun)) {
-        activeTip = { el: td, type: 'ship', item };
-        showShipTip(item, td, e);
-        return;
-      }
-
+      if (gClean.indexOf('출하수량') !== -1 && !/납품/.test(item.gubun)) { activeTip = { el: td, type: 'ship', item }; showShipTip(item, td, e); return; }
       if (tr.matches('.is-bulk, .is-erp, .is-outwip, .is-outplan')) {
-        if (tr.classList.contains('is-outplan')) {
-          const dk = td.dataset.date || '';
-          activeTip = { el: td, type: 'outplan', item, dateKey: dk };
-          showOutPlanTip(item, dk, e);
-          return;
-        }
-
+        if (tr.classList.contains('is-outplan')) { const dk = td.dataset.date || ''; activeTip = { el: td, type: 'outplan', item, dateKey: dk }; showOutPlanTip(item, dk, e); return; }
         if (isTodayNumberCell(td)) {
-          if (item.bulkType) {
-            activeTip = { el: td, type: 'bulk', item };
-            showBulkTip(item, e);
-            return;
-          }
-          if (item.erp || item.outWip) {
-            activeTip = { el: td, type: 'wip', item };
-            showWipTip(item, e);
-            return;
-          }
+          if (item.bulkType) { activeTip = { el: td, type: 'bulk', item }; showBulkTip(item, e); return; }
+          if (item.erp || item.outWip) { activeTip = { el: td, type: 'wip', item }; showWipTip(item, e); return; }
         }
       }
     }
   }
-
   if (activeTip && activeTip.type !== 'pn') hideTip();
 });
-
-$('wrap').addEventListener('mousemove', e => {
-  if (activeTip) positionTip(e);
-});
-
+$('wrap').addEventListener('mousemove', e => { if (activeTip) positionTip(e); });
 $('wrap').addEventListener('mouseout', e => {
   if (!activeTip) return;
   const rel = e.relatedTarget;
   if (rel && (activeTip.el === rel || activeTip.el.contains(rel))) return;
   hideTip();
 });
-
-$('wrap').addEventListener('mousedown', e => {
-  if (e.button !== 0) return;
-  if (e.ctrlKey || e.metaKey) {
-    const ctd = e.target.closest('td[data-col]');
-    if (ctd && ctd.closest('#tbody')) {
-      e.preventDefault();
-      hideTip(); hideErpPop();
-      const key = ctd.closest('tr').dataset.idx + '|' + ctd.dataset.col;
-      if (multiSel.has(key)) { multiSel.delete(key); ctd.classList.remove('msel'); }
-      else {
-        const s = String(ctd.textContent || '').trim();
-        if (s && s !== '-' && /^\(?-?[\d,.]+\)?$/.test(s)) { multiSel.set(key, parseCellNum(s)); ctd.classList.add('msel'); }
-      }
-      updateSelSum();
-      return;
-    }
-  } else if (multiSel.size) {
-    clearMulti();
-  }
-  const td = e.target.closest('td');
-  if (!td || td.classList.contains('pn')) return;
-  if (!isNumberCell(td)) return;
-
-  const tr = td.closest('tr.is-bulk, tr.is-erp, tr.is-outwip, tr.is-outplan');
-  if (!tr) return;
-  const item = state.filteredRows[Number(tr.dataset.idx)];
-  if (!item) return;
-
-  if (tr.classList.contains('is-outplan')) {
-    hideTip();
-    const dk = td.dataset.date || '';
-    showOutPlanPop(item, dk, e, td);
-    const now = Date.now();
-    if (!state.outWipFetching && now - state.outWipAt > 20000) setTimeout(() => fetchOutWipBg(false), 0);
-    return;
-  }
-
-  if (!isTodayNumberCell(td)) return;
-
-  if (tr.classList.contains('is-bulk') && item.bulkType) {
-    hideTip();
-    showBulkPop(item, e, item.bulkType === 'clean' ? 'bulk-clean' : 'bulk-wait', td);
-    if (!state.bulkReady && !state.metaFetching) setTimeout(() => fetchMetaInfoBg(false, true), 0);
-    return;
-  }
-
-  if (!tr.classList.contains('is-erp') && !tr.classList.contains('is-outwip')) return;
-  hideTip();
-  const mode = item.outWip ? 'outwip' : 'wip';
-  showErpPop(item, e, mode, td);
-  const now = Date.now();
-  if (mode === 'outwip') { if (!state.outWipFetching && now - state.outWipAt > 20000) setTimeout(() => fetchOutWipBg(false), 0); }
-  else if (!state.erpFetching && now - state.erpAt > 20000) setTimeout(() => fetchErpBg(false), 0);
-});
-
-document.addEventListener('mousedown', e => {
-  if (erpPopEl.style.display !== 'block') return;
-  if (e.target && e.target.id === 'erpPopX') { hideErpPop(); return; }
-  if (erpPopEl.contains(e.target)) return;
-  if (erpPopAnchorTd && (erpPopAnchorTd === e.target || erpPopAnchorTd.contains(e.target))) return;
-  hideErpPop();
-});
-
-document.addEventListener('click', e => {
-  const id = e.target && e.target.id;
-  if (id === 'erpPopX') hideErpPop();
-  else if (id === 'erpCopy' && erpPopItem) doErpCopy(erpCopyText(erpPopItem), '내용');
-  else if (id === 'erpCopySn' && erpPopItem) {
-    if (erpPopMode === 'bulk-wait' || erpPopMode === 'bulk-clean' || erpPopMode === 'wip') doErpCopy(erpSerialText(erpPopItem), '시리얼');
-    else doErpCopy(erpSerialText(erpPopItem), '수량');
-  }
-  else if (id === 'erpCopyPn' && erpPopItem) doErpCopy(String(erpPopItem.pn || ''), '품번');
-  else if (id === 'erpRetry') {
-    if (erpPopMode === 'outwip' || erpPopMode === 'outplan') {
-      state.outWipReady = false;
-      fetchOutWipBg(true);
-      if (erpPopItem) {
-        if (erpPopMode === 'outplan') showOutPlanPop(erpPopItem, erpPopDateKey, null, erpPopAnchorTd);
-        else showErpPop(erpPopItem, null, 'outwip', erpPopAnchorTd);
-      }
-    } else {
-      state.erpReady = false;
-      fetchErpBg(true);
-      if (erpPopItem) showErpPop(erpPopItem, null, 'wip', erpPopAnchorTd);
-    }
-  }
-});
-
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideErpPop(); clearMulti(); } });
 
 let selTick = false;
 const multiSel = new Map();
@@ -3402,29 +3024,20 @@ function calcEval(s) {
   } catch (e) { return null; }
 }
 function calcRender() {
-  const sh = calcExpr.replace(/\*/g, '×').replace(/\//g, '÷').replace(/-/g, '−');
-  $('calcExpr').textContent = sh;
+  $('calcExpr').textContent = calcExpr.replace(/\*/g, '×').replace(/\//g, '÷').replace(/-/g, '−');
   const v = calcEval(calcExpr.replace(/[+\-*/.]+$/, ''));
   $('calcRes').textContent = v === null ? (calcExpr ? '…' : '0') : v.toLocaleString(undefined, { maximumFractionDigits: 10 });
 }
 function calcKey(k) {
   if (k === 'C') { calcExpr = ''; calcDone = false; }
   else if (k === 'B') { calcExpr = calcExpr.slice(0, -1); calcDone = false; }
-  else if (k === '=') {
-    const v = calcEval(calcExpr.replace(/[+\-*/.]+$/, ''));
-    if (v !== null) { calcExpr = String(v); calcDone = true; }
-  } else {
+  else if (k === '=') { const v = calcEval(calcExpr.replace(/[+\-*/.]+$/, '')); if (v !== null) { calcExpr = String(v); calcDone = true; } }
+  else {
     const isOp = /[+\-*/]/.test(k);
     if (calcDone && !isOp) calcExpr = '';
     calcDone = false;
-    if (isOp) {
-      if (!calcExpr && k !== '-') return;
-      if (/[+\-*/]$/.test(calcExpr)) calcExpr = calcExpr.slice(0, -1);
-    }
-    if (k === '.') {
-      const last = calcExpr.split(/[+\-*/()]/).pop();
-      if (last.indexOf('.') !== -1) return;
-    }
+    if (isOp) { if (!calcExpr && k !== '-') return; if (/[+\-*/]$/.test(calcExpr)) calcExpr = calcExpr.slice(0, -1); }
+    if (k === '.') { const last = calcExpr.split(/[+\-*/()]/).pop(); if (last.indexOf('.') !== -1) return; }
     calcExpr += k;
   }
   calcRender();
@@ -3437,10 +3050,7 @@ function calcToggle(show) {
 $('calcBtn').addEventListener('click', () => calcToggle());
 $('calcX').addEventListener('click', () => calcToggle(false));
 calcEl.addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
-$('calcKeys').addEventListener('click', e => {
-  const b = e.target.closest('button[data-k]');
-  if (b) calcKey(b.dataset.k);
-});
+$('calcKeys').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) calcKey(b.dataset.k); });
 calcEl.addEventListener('keydown', e => {
   const k = e.key;
   if (/^[0-9.+\-*/()]$/.test(k)) calcKey(k);
@@ -3448,19 +3058,14 @@ calcEl.addEventListener('keydown', e => {
   else if (k === 'Backspace') calcKey('B');
   else if (k === 'Delete' || k === 'Escape') { if (k === 'Escape' && !calcExpr) calcToggle(false); else calcKey('C'); }
   else return;
-  e.preventDefault();
-  e.stopPropagation();
+  e.preventDefault(); e.stopPropagation();
 });
 (function () {
-  const hd = $('calcHd');
-  let dx = 0, dy = 0, drag = false;
+  const hd = $('calcHd'); let dx = 0, dy = 0, drag = false;
   hd.addEventListener('mousedown', e => {
     if (e.target.closest('button')) return;
-    drag = true;
-    const r = calcEl.getBoundingClientRect();
-    dx = e.clientX - r.left; dy = e.clientY - r.top;
-    calcEl.style.right = 'auto';
-    e.preventDefault();
+    drag = true; const r = calcEl.getBoundingClientRect(); dx = e.clientX - r.left; dy = e.clientY - r.top;
+    calcEl.style.right = 'auto'; e.preventDefault();
   });
   document.addEventListener('mousemove', e => {
     if (!drag) return;
@@ -3470,59 +3075,22 @@ calcEl.addEventListener('keydown', e => {
   document.addEventListener('mouseup', () => { drag = false; });
 })();
 
-function showSumTip(td, e) {
-  const tr = td.closest('tr[data-bi]');
-  const b = tr && state.sumRows ? state.sumRows[Number(tr.dataset.bi)] : null;
-  if (!b) return;
-  const ym = td.dataset.ym, t = td.dataset.t;
-  const list = b.det.filter(x => x.t === t && (ym === '*' ? isMonthChecked(x.ym) : x.ym === ym)).sort((a, c) => a.sk.localeCompare(c.sk));
-  const total = list.reduce((a, x) => a + x.v, 0);
-  const isP = t === 'p';
-  const title = (ym === '*' ? '전체' : ym.replace('.', '년 ') + '월') + ' ' + (isP ? '납품 계획' : '출하');
-  tipEl.classList.remove('bulk-wait', 'bulk-clean', 'wip-tip');
-  tipEl.classList.add('outplan-tip');
-  tipEl.innerHTML =
-    '<div class="pn-tip-head"><span class="pn-tip-code">' + esc(b.pn) + '</span><span class="pn-tip-src">' + esc(title) + '</span></div>' +
-    '<div class="pn-tip-sub">' + esc(b.nm || '') + ' · 총 <b>' + total.toLocaleString() + '개</b> (' + list.length + '건)</div>' +
-    '<div class="pn-tip-dates">' + list.map(x =>
-      '<span class="pn-tip-d-pill">' + esc(x.lb) + (x.g ? ' ' + esc(x.g) : '') + ': ' + x.v.toLocaleString() + '개</span>').join('') + '</div>';
-  tipEl.style.display = 'block';
-  positionTip(e);
-}
-$('sumView').addEventListener('mouseover', e => {
-  const td = e.target.closest('td.num[data-ym]');
-  if (!td) { if (activeTip && activeTip.type === 'sum') hideTip(); return; }
-  if (activeTip && activeTip.el === td) return;
-  activeTip = { el: td, type: 'sum' };
-  showSumTip(td, e);
-});
-$('sumView').addEventListener('mousemove', e => { if (activeTip && activeTip.type === 'sum') positionTip(e); });
-$('sumView').addEventListener('mouseleave', () => { if (activeTip && activeTip.type === 'sum') hideTip(); });
-$('sumView').addEventListener('scroll', () => { if (activeTip && activeTip.type === 'sum') hideTip(); }, { passive: true });
-
 let scrollTicking = false;
 $('wrap').addEventListener('scroll', () => {
   if (activeTip) hideTip();
   if (scrollTicking) return;
   scrollTicking = true;
-  requestAnimationFrame(() => {
-    scrollTicking = false;
-    renderVirtualBody(false);
-  });
+  requestAnimationFrame(() => { scrollTicking = false; renderVirtualBody(false); });
 }, { passive: true });
 
-$('q').addEventListener('input', e => {
-  state.q = e.target.value;
+$('q').addEventListener('input', e => { state.q = e.target.value; applyFilter(true); });
+$('wrap').addEventListener('change', e => {
+  const sel = e.target.closest('#gubunHdSelect');
+  if (!sel) return;
+  state.gubunFilter = sel.value;
   applyFilter(true);
 });
-$('gubunFilter').addEventListener('change', e => {
-  state.gubunFilter = e.target.value;
-  applyFilter(true);
-});
-$('tabs').addEventListener('click', e => {
-  const b = e.target.closest('.tab[data-tab]');
-  if (b) setTab(b.dataset.tab);
-});
+$('tabs').addEventListener('click', e => { const b = e.target.closest('.tab[data-tab]'); if (b) setTab(b.dataset.tab); });
 $('sumView').addEventListener('change', e => {
   const chk = e.target.closest('.sum-m-chk[data-ym]');
   if (!chk) return;
@@ -3531,32 +3099,18 @@ $('sumView').addEventListener('change', e => {
 });
 $('sumView').addEventListener('click', e => {
   if (e.target.closest('.sum-chk-wrap, .sum-m-chk')) return;
-  if (e.target.id === 'sumCheckAll') {
+  if (e.target.id === 'sumCheckAll' || e.target.id === 'sumUncheckAll') {
+    const val = e.target.id === 'sumCheckAll';
     const d = state.cache[state.sheet];
     if (d && d.values && d.values[0]) {
-      d.values[0].forEach(h => {
-        const m = String(h || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
-        if (m) sumMonthChecks[m[1] + '.' + m[2]] = true;
-      });
-    }
-    renderSummary();
-    return;
-  }
-  if (e.target.id === 'sumUncheckAll') {
-    const d = state.cache[state.sheet];
-    if (d && d.values && d.values[0]) {
-      d.values[0].forEach(h => {
-        const m = String(h || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
-        if (m) sumMonthChecks[m[1] + '.' + m[2]] = false;
-      });
+      d.values[0].forEach(h => { const info = parseDateHeaderInfo(h); if (info) sumMonthChecks[info.ym] = val; });
     }
     renderSummary();
     return;
   }
   const custRow = e.target.closest('.sum-chart-row[data-cust]');
   if (custRow) {
-    const c = custRow.dataset.cust || '';
-    state.custFilter = c;
+    state.custFilter = custRow.dataset.cust || '';
     state.exactPnFilter = '';
     populateCustBar(state.cache[state.sheet] && state.cache[state.sheet].indexed);
     refreshDashByCust();
@@ -3566,8 +3120,7 @@ $('sumView').addEventListener('click', e => {
   }
   const rowEl = e.target.closest('tr[data-pn], .sum-chart-row[data-pn]');
   if (!rowEl) return;
-  const pn = rowEl.dataset.pn || '';
-  state.exactPnFilter = pn;
+  state.exactPnFilter = rowEl.dataset.pn || '';
   setTab('main');
   applyFilter(true);
 });
@@ -3584,12 +3137,8 @@ $('custBar').addEventListener('click', e => {
 });
 $('today').addEventListener('click', () => goToday(false));
 window.addEventListener('resize', () => {
-  hideTip();
-  hideErpPop();
-  if (state.ctx) {
-    fixFreeze(state.ctx.freeze, true);
-    renderVirtualBody(false);
-  }
+  hideTip(); hideErpPop();
+  if (state.ctx) { fixFreeze(state.ctx.freeze, true); renderVirtualBody(false); }
 });
 
 try {
@@ -3629,41 +3178,72 @@ function setLive(ok) {
   el.className = 'live' + (ok ? '' : ' off');
   el.textContent = ok ? '● 실시간 ' + fmtT(new Date()) : '○ 연결 확인 중…';
 }
+let verFail = 0;
+async function fetchVerOnce() {
+  const ctl = new AbortController();
+  const to = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const res = await fetch(API_URL + '?k=' + KEYQ() + '&action=ver&_=' + Date.now(), { signal: ctl.signal });
+    if (!res.ok) return null;
+    const v = await res.json();
+    return (v && v.status === 'success') ? v : null;
+  } catch (e) {
+    return null;
+  } finally {
+    clearTimeout(to);
+  }
+}
 async function pollVer() {
   clearTimeout(pollTimer);
-  if (!document.hidden) {
-    const ctl = new AbortController();
-    const to = setTimeout(() => ctl.abort(), 15000);
-    try {
-      const res = await fetch(API_URL + '?k=' + KEYQ() + '&action=ver&_=' + Date.now(), { signal: ctl.signal });
-      const v = await res.json();
-      if (v && v.status === 'success') {
-        setLive(true);
-        if (!verLast) {
-          verLast = { main: v.main, bulk: v.bulk, erp: v.erp, outwip: v.outwip };
-        } else {
-          if (v.main !== verLast.main && !state.busy) { verLast.main = v.main; load(state.sheet, false, true, 0); }
-          if (v.bulk !== verLast.bulk && !state.metaFetching) { verLast.bulk = v.bulk; fetchMetaInfoBg(false, true); }
-          if (v.erp !== verLast.erp && !state.erpFetching) { verLast.erp = v.erp; if (state.erpMap) fetchErpBg(false); }
-          if (v.outwip !== verLast.outwip && !state.outWipFetching) { verLast.outwip = v.outwip; if (state.outWipMap || state.outPlanMap) fetchOutWipBg(false); }
-        }
-      } else setLive(false);
-    } catch (e) { setLive(false); }
-    finally { clearTimeout(to); }
+  if (!document.hidden && MEMKEY) {
+    let v = await fetchVerOnce();
+    if (!v) {
+      await new Promise(r => setTimeout(r, 1500));
+      v = await fetchVerOnce();
+    }
+    if (v) {
+      verFail = 0;
+      setLive(true);
+      if (typeof v.onlineCount === 'number') setPresenceCount(v.onlineCount);
+      else if (typeof v.count === 'number') setPresenceCount(v.count);
+      if (!verLast) {
+        verLast = { main: v.main, bulk: v.bulk, erp: v.erp, outwip: v.outwip };
+      } else {
+        if (v.main !== verLast.main && !state.busy) { verLast.main = v.main; load(state.sheet, false, true, 0); }
+        if (v.bulk !== verLast.bulk && !state.metaFetching) { verLast.bulk = v.bulk; fetchMetaInfoBg(false, true); }
+        if (v.erp !== verLast.erp && !state.erpFetching) { verLast.erp = v.erp; if (state.erpMap) fetchErpBg(false); }
+        if (v.outwip !== verLast.outwip && !state.outWipFetching) { verLast.outwip = v.outwip; if (state.outWipMap || state.outPlanMap) fetchOutWipBg(false); }
+      }
+    } else {
+      verFail++;
+      if (verFail >= 3) setLive(false);
+    }
   }
   pollTimer = setTimeout(pollVer, POLL_SEC * 1000);
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden) pollVer(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { pollVer(); sendPresence(); hideErpPop(); } });
 
 const AUTO_SEC = 300;
-function startAuto() { setInterval(() => { if (!document.hidden && !(state.cache[state.sheet] && state.cache[state.sheet].loading)) load(state.sheet, false, true, 0); }, AUTO_SEC * 1000); }
-function startApp() { init(); setTimeout(pollVer, 3000); startAuto(); }
+function startAuto() {
+  setInterval(() => {
+    if (!(state.cache[state.sheet] && state.cache[state.sheet].loading)) {
+      load(state.sheet, false, true, 0, true);
+    }
+  }, AUTO_SEC * 1000);
+}
+function startApp() {
+  init();
+  sendPresence();
+  setInterval(sendPresence, 30000);
+  setTimeout(pollVer, 3000);
+  startAuto();
+}
 (function () {
   const gate = $('gate'), pw = $('gatePw'), msg = $('gateMsg'), btn = $('gateBtn');
   let busyG = false;
   async function tryLogin() {
     if (busyG) return;
-    const k = pw.value;
+    const k = String(pw.value || '').trim();
     if (!k) { msg.textContent = '비밀번호를 입력하세요.'; return; }
     busyG = true; btn.disabled = true; msg.textContent = '확인 중…';
     try {
@@ -3674,8 +3254,16 @@ function startApp() { init(); setTimeout(pollVer, 3000); startAuto(); }
         startApp();
         return;
       }
-      msg.textContent = '비밀번호가 올바르지 않습니다.';
-    } catch (e) { msg.textContent = '서버에 연결할 수 없습니다. 잠시 후 다시 시도하세요.'; }
+      if (v && v.message === 'AUTH') {
+        msg.textContent = '비밀번호가 올바르지 않습니다.';
+      } else {
+        MEMKEY = k; gate.style.display = 'none'; pw.value = '';
+        startApp();
+        return;
+      }
+    } catch (e) {
+      msg.textContent = '서버에 연결할 수 없습니다. 잠시 후 다시 시도하세요.';
+    }
     busyG = false; btn.disabled = false; pw.select();
   }
   btn.addEventListener('click', tryLogin);
